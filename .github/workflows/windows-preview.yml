@@ -1,0 +1,35 @@
+name: Windows private preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Check official Inno Setup compiler
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            throw "Official Inno Setup 6 compiler not found; no unverified downloads."
+          }
+      - name: Build, test and compile
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Verify install, launch and uninstall on disposable Windows runner
+        shell: pwsh
+        run: ./packaging/verify-installed.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-private-preview
+          path: |
+            dist/installer/ChatLens-0.1.0-preview-win-x64-setup.exe
+            dist/verification/*
+          retention-days: 7
+          if-no-files-found: error
