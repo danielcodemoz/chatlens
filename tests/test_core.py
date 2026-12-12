@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+import sqlite3
 import unittest
 import zipfile
 from hashlib import sha256
@@ -27,6 +28,21 @@ class CoreTest(unittest.TestCase):
         return p
     def wa(self,text=WA,name="group.txt",title="Equipa",zone="+02:00"):
         return import_file(self.file(name,text),"WhatsApp",title=title,zone=zone)
+    def test_connection_closes_after_commit_and_rollback(self):
+        with self.archive._connect() as db:
+            db.execute("CREATE TABLE probe (value INTEGER)")
+            db.execute("INSERT INTO probe VALUES (1)")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+        with self.assertRaisesRegex(RuntimeError, "rollback"):
+            with self.archive._connect() as failed:
+                failed.execute("INSERT INTO probe VALUES (2)")
+                raise RuntimeError("rollback")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            failed.execute("SELECT 1")
+        with self.archive._connect() as reopened:
+            self.assertEqual(reopened.execute("SELECT count(*) FROM probe").fetchone()[0], 1)
+
     def test_whatsapp_multiline_provenance_timezone(self):
         batch=self.wa()
         self.assertEqual(len(batch.records),2);self.assertEqual(batch.records[0].text,"Entregar relatório amanhã.\nLinha de continuação.")

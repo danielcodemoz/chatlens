@@ -1,6 +1,7 @@
 """SQLite local archive with FTS5 and per-record provenance."""
 from __future__ import annotations
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -59,11 +60,16 @@ class Archive:
         self.path.parent.mkdir(parents=True,exist_ok=True)
         with self._connect() as c: c.executescript(SCHEMA)
 
+    @contextmanager
     def _connect(self):
-        connection=sqlite3.connect(self.path,timeout=20)
-        connection.row_factory=sqlite3.Row
-        connection.execute("PRAGMA foreign_keys=ON")
-        return connection
+        connection = sqlite3.connect(self.path, timeout=20)
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys=ON")
+            with connection:
+                yield connection
+        finally:
+            connection.close()
 
     def import_batch(self,batch:ImportBatch):
         counts={"imported":0,"duplicates":0,"conflicts":0,"source_already_imported":False}
