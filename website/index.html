@@ -4,22 +4,21 @@
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f1eb">
+  <meta name="theme-color" content="#f6faf8">
   <meta name="description" content="ChatLens — arquivo local de conversas e estúdio de evidências. 100% Open Source (Licença MIT).">
   <meta name="author" content="DanielPro">
   <link rel="canonical" href="https://chatlens.danielpro.dev/">
   <title>ChatLens · Conversas com contexto</title>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="icon" href="assets/logo.svg?v=012" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=012">
+  <link rel="stylesheet" href="style.css?v=012">
+  <script src="app.js?v=012" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Saltar para o conteúdo</a>
 <header class="header">
   <nav class="nav" aria-label="Navegação principal">
-    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
+    <a class="brand" href="#top"><img src="assets/logo.svg?v=012" alt="" width="42" height="42"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
     <button class="menu-toggle" id="menu" aria-controls="navlinks" aria-expanded="false" aria-label="Abrir menu">☰</button>
     <div class="navlinks" id="navlinks">
       <a href="#workflow" data-en="How it works">Como funciona</a>
@@ -27,12 +26,13 @@
       <a href="#opensource" data-en="Open Source">Open Source</a>
       <a href="#privacy" data-en="Privacy">Privacidade</a>
       <a href="#faq">FAQ</a>
-      <a class="mobile-download" href="download/ChatLens-Setup.exe" data-en="Download">Descarregar</a>
+      <a class="support" href="https://danielpro.dev/apoiar/" data-en="♡ Support">♡ Apoiar</a>
+      <a class="mobile-download" href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe" data-setup data-en="Download">Descarregar</a>
     </div>
     <div class="nav-actions">
       <div class="languages" aria-label="Idioma"><button id="pt" aria-pressed="true">PT</button><button id="en" aria-pressed="false">EN</button></div>
       <button id="theme" aria-label="Activar tema escuro" title="Activar tema escuro"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19.4 15.8A8.4 8.4 0 0 1 8.2 4.6a8.7 8.7 0 1 0 11.2 11.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
-      <a href="download/ChatLens-Setup.exe" class="primary navcta" data-en="Download">Descarregar</a>
+      <a href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe" data-setup class="primary navcta" data-en="Download">Descarregar</a>
     </div>
   </nav>
 </header>
@@ -41,23 +41,29 @@
   <div class="hero-copy">
     <span class="kicker"><i></i><span data-en="100% OPEN SOURCE · MIT LICENSE">100% OPEN SOURCE · LICENÇA MIT</span></span>
     <h1><span data-en="Find what was said.">Encontre o que foi dito.</span><em data-en="Keep the context.">Preserve o contexto.</em></h1>
-    <p class="lead" data-en="A local-first desktop archive for authorised conversation exports. Search offline, follow evidence back to its source and prepare clear reports — on your terms.">Um arquivo desktop local-first para exportações de conversas autorizadas. Pesquise offline, reveja as evidências nas fontes e prepare relatórios claros, ao seu ritmo.</p>
+    <p class="lead" data-en="Search exported chats offline. Find the original message, see who wrote it and save the conversation as a PDF or Word report.">Pesquise conversas exportadas, mesmo sem Internet. Encontre a mensagem original, veja quem a escreveu e guarde o contexto em PDF ou Word.</p>
     <div class="actions">
-      <a class="primary" href="download/ChatLens-Setup.exe" data-en="Download ChatLens Setup">Descarregar ChatLens Setup</a>
-      <a class="secondary" href="https://github.com/danielcodemoz/chatlens/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Latest GitHub release ↗">Última release no GitHub ↗</a>
+      <a class="primary" href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe" data-setup data-en="Download for Windows">Descarregar para Windows</a>
+      <a class="secondary" href="#interface" data-en="Explore the app ↓">Ver a aplicação ↓</a>
     </div>
     <div class="hero-meta">
-      <span>✓ <span data-en="Offline core">Motor offline</span></span>
-      <span>✓ <span data-en="Traceable evidence">Evidências rastreáveis</span></span>
+      <span><span>v0.1.2 · Windows x64</span></span>
+      <span>✓ <span data-en="Offline search">Pesquisa offline</span></span>
       <span>✓ <span data-en="MIT Open Source">Open Source MIT</span></span>
     </div>
   </div>
   <div class="hero-art">
-    <div class="hero-glow"></div>
-    <div class="app-frame">
-      <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span>ChatLens · 0.1.0</span><span class="demo-label" data-en="REAL DEMO">DEMO REAL</span></div>
-      <button class="image-button" id="heroImage" aria-label="Ampliar captura"><img id="heroShot" src="assets/home-light.webp" width="1440" height="900" alt="Visão geral com mensagens fictícias"></button>
-      <div class="frame-bottom"><span class="status-dot"></span><span data-en="Real application · fictional data">Aplicação real · dados fictícios</span><button class="text-button" id="expandHero" data-en="Enlarge ↗">Ampliar ↗</button></div>
+    <button id="lens" class="lens" aria-expanded="false" aria-controls="context">
+      <img id="heroShot" src="assets/archive-pt.webp" alt="" width="1190" height="1000" fetchpriority="high">
+      <span class="hint" data-en="See the message ↗">Ver a mensagem ↗</span>
+    </button>
+    <div id="context" hidden>
+      <button type="button" id="back" data-en="← Back">← Voltar</button>
+      <small data-en="DEMO  /  LIBRARY">DEMO  /  BIBLIOTECA</small>
+      <h3 data-en="One match for “meeting”">Um resultado para “reunião”</h3>
+      <p><b>Sara · 10:16</b><span data-en="I’ll review the documents.">Vou rever os documentos.</span></p>
+      <p><b>Ana · 09:00</b><span data-en="Share your questions before the">Partilhem as dúvidas antes da</span> <mark data-en="meeting.">reunião.</mark></p>
+      <a href="#interface" id="toSearch" data-en="See search filters ↓">Ver filtros de pesquisa ↓</a>
     </div>
   </div>
 </section>
@@ -118,8 +124,8 @@
     </div>
   </div>
   <div class="app-frame gallery" id="panel" role="tabpanel" aria-labelledby="tab-home">
-    <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span id="shotTitle">Visão geral</span><span class="demo-label">0.1.0</span></div>
-    <button class="image-button" id="galleryImage" aria-label="Ampliar captura"><img id="galleryShot" src="assets/home-light.webp" alt="Visão geral com dados fictícios" width="1440" height="900" loading="lazy"></button>
+    <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span id="shotTitle">Visão geral</span><span class="demo-label">0.1.2</span></div>
+    <button class="image-button" id="galleryImage" aria-label="Ampliar captura"><img id="galleryShot" src="assets/home-light.webp?v=012" alt="Visão geral com dados fictícios" width="1440" height="900" loading="lazy"></button>
     <div class="gallery-caption"><p id="shotDesc">Veja as conversas e mensagens registadas no âmbito escolhido. Exemplo fictício.</p><button class="text-button" id="expandGallery" data-en="Enlarge ↗">Ampliar ↗</button></div>
   </div>
 </section>
@@ -160,7 +166,7 @@
     <details><summary data-en="Is ChatLens Open Source?">O ChatLens é Open Source?</summary><p><span data-en="Yes. ChatLens is 100% Open Source under the MIT License. The public repository is">Sim. O ChatLens é 100% Open Source, com Licença MIT. O repositório público é</span> <a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">https://github.com/danielcodemoz/chatlens</a>.</p></details>
     <details><summary data-en="Can ChatLens read my WhatsApp in real time?">O ChatLens lê o meu WhatsApp em tempo real?</summary><p data-en="No. You manually import a permitted export. The visual WhatsApp Web mode is a labelled simulation, not an integration.">Não. Importa manualmente uma exportação autorizada. O modo visual WhatsApp Web é uma simulação identificada, não uma integração.</p></details>
     <details><summary data-en="Do I need the Internet?">Preciso de Internet?</summary><p data-en="Offline imports, search, supported local questions and report export operate on the device. Optional external AI is separate, opt-in and requires network access.">Importações, pesquisa, perguntas locais suportadas e exportação de relatórios funcionam no dispositivo. A IA externa opcional é separada, voluntária e requer Internet.</p></details>
-    <details><summary data-en="Where do I download the Windows installer?">Onde descarrego o instalador Windows?</summary><p data-en="Use Download ChatLens Setup on this site, or the latest GitHub release. Verify the SHA-256 published with the release.">Use Descarregar ChatLens Setup neste sítio, ou a última release no GitHub. Confira o SHA-256 publicado com a release.</p></details>
+    <details><summary data-en="Where do I download the Windows installer?">Onde descarrego o instalador Windows?</summary><p data-en="Choose Download for Windows. Verify the SHA-256 published with the release.">Seleccione Descarregar para Windows. Compare o SHA-256 do ficheiro com o valor publicado no GitHub.</p></details>
     <details><summary data-en="Does a report prove a conversation is genuine?">Um relatório prova que a conversa é autêntica?</summary><p data-en="No. Reports cite records in your imported files, not external authenticity or completeness. Candidate results may miss relevant messages.">Não. Os relatórios citam registos nos ficheiros importados, não autenticidade ou completude externa. Os resultados candidatos podem omitir mensagens relevantes.</p></details>
   </div>
 </section>
@@ -170,27 +176,48 @@
     <div>
       <span class="kicker"><i></i><span data-en="WINDOWS INSTALLER · OPEN SOURCE">INSTALADOR WINDOWS · OPEN SOURCE</span></span>
       <h2 data-en="A clearer way to revisit conversations.">Uma forma mais clara de revisitar conversas.</h2>
-      <p data-en="Download the Windows setup, inspect the MIT-licensed source, or support the project. The installer is published from the public GitHub release workflow.">Descarregue o setup Windows, inspeccione o código com Licença MIT, ou apoie o projecto. O instalador é publicado pelo workflow público de releases no GitHub.</p>
+      <p data-en="Download the Windows x64 installer. Check the SHA-256 published on GitHub before opening the file.">Descarregue o instalador para Windows x64. Antes de abrir o ficheiro, confirme o SHA-256 publicado no GitHub.</p>
       <div class="actions">
-        <a class="primary" href="download/ChatLens-Setup.exe" data-en="Download ChatLens-Setup.exe">Descarregar ChatLens-Setup.exe</a>
+        <a class="primary" href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe" data-setup data-en="Download ChatLens-Setup.exe">Descarregar ChatLens-Setup.exe</a>
         <a class="secondary" href="https://github.com/danielcodemoz/chatlens/releases/latest" target="_blank" rel="noopener noreferrer" data-en="GitHub releases ↗">Releases no GitHub ↗</a>
-        <a class="secondary" href="https://danielpro.dev/#apoiar" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a>
+        <a class="secondary" href="https://danielpro.dev/apoiar/" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a>
       </div>
     </div>
     <div class="release-card">
-      <img src="assets/logo.svg" width="74" height="74" alt="">
+      <img src="assets/logo.svg?v=012" width="74" height="74" alt="">
       <b>ChatLens</b>
-      <span data-en="Desktop · PT / EN · MIT">Desktop · PT / EN · MIT</span>
+      <span data-en="v0.1.2 · PT / EN · MIT">v0.1.2 · PT / EN · MIT</span>
       <strong data-en="100% Open Source">100% Open Source</strong>
     </div>
   </div>
 </section>
 </main>
 <footer class="wrap footer">
-  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="38" height="38"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
-  <p><span data-en="100% Open Source · MIT License">100% Open Source · Licença MIT</span> · <a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">github.com/danielcodemoz/chatlens</a> · <a href="https://danielpro.dev" target="_blank" rel="noopener noreferrer">danielpro.dev</a> · <a href="https://danielpro.dev/#apoiar" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a></p>
+  <a class="brand" href="#top"><img src="assets/logo.svg?v=012" alt="" width="38" height="38"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
+  <p><span data-en="100% Open Source · MIT License">100% Open Source · Licença MIT</span> · <a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">github.com/danielcodemoz/chatlens</a> · <a href="https://danielpro.dev" target="_blank" rel="noopener noreferrer">danielpro.dev</a> · <a href="https://danielpro.dev/apoiar/" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a></p>
   <a class="text-button" href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
 </footer>
-<dialog id="lightbox" aria-label="Captura ampliada"><div class="dialog-head"><span data-en="Real application screenshot">Captura real da aplicação</span><button id="close" aria-label="Fechar captura">✕</button></div><img id="largeShot" alt="" src="assets/home-light.webp"><p data-en="Fictional demonstration data.">Dados fictícios de demonstração.</p></dialog>
+<dialog id="lightbox" aria-label="Captura ampliada"><div class="dialog-head"><span data-en="Real application screenshot">Captura real da aplicação</span><button id="close" aria-label="Fechar captura">✕</button></div><img id="largeShot" alt="" src="assets/home-light.webp?v=012"><p data-en="Fictional demonstration data.">Dados fictícios de demonstração.</p></dialog>
+<dialog id="supportPanel" aria-labelledby="supportTitle">
+  <div class="dialog-head"><span>DanielPro / ChatLens</span><form method="dialog"><button data-en="Close ✕">Fechar ✕</button></form></div>
+  <div class="supportCopy">
+    <img src="assets/logo.svg?v=012" alt="" width="64" height="64">
+    <h2 id="supportTitle" data-en="Support ChatLens">Apoiar o ChatLens</h2>
+    <p data-en="ChatLens is free and open source. Contributions help us improve search, test Windows releases and maintain the project.">O ChatLens é gratuito e de código aberto. O seu contributo ajuda a melhorar a pesquisa e a testar cada nova versão do ChatLens para Windows.</p>
+    <p class="supportOptions">M-Pesa · PayPal · Ko-fi · Patreon</p>
+    <a class="primary" href="https://danielpro.dev/apoiar/" target="_blank" rel="noopener noreferrer" data-en="Support on DanielPro ↗">Apoiar no DanielPro ↗</a>
+    <small data-en="Optional support · No licence required">Apoio voluntário · Sem licença a adquirir</small>
+  </div>
+</dialog>
+<dialog id="setup" aria-labelledby="setupTitle">
+  <div class="dialog-head"><span>ChatLens · 0.1.2 / Windows x64</span><form method="dialog"><button id="dismiss" data-en="Close ✕">Fechar ✕</button></form></div>
+  <h2 id="setupTitle" data-en="Downloading ChatLens">A descarregar o ChatLens</h2>
+  <video id="guide" muted playsinline controls preload="none" width="1000" height="520"></video>
+  <p data-en="In Edge, press Ctrl + J. If you only see an uncommon download warning, check the source before choosing … → Keep. Verify the SHA-256 before running the installer.">No Edge, prima Ctrl + J. Se o único aviso for de ficheiro pouco comum, confirme a origem antes de escolher … → Manter. Verifique o SHA-256 antes de executar.</p>
+  <p><strong data-en="Unsigned installer. Cancel if malware is detected or the checksum differs.">Instalador sem assinatura digital. Cancele se houver alerta de malware ou se o código não coincidir.</strong></p>
+  <code class="digest">SHA-256 · c544e35d545185bbf2aacc3be87d3c43eb0598c1090805c0962b922c68e86888</code>
+  <div class="verify"><a href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256 ↗</a>
+  <a href="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe" data-en="Retry download">Voltar a descarregar</a></div>
+</dialog>
 </body>
 </html>

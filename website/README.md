@@ -16,13 +16,12 @@ O site também funciona a partir de `website/index.html`.
 ## Ligações principais
 
 - Código: [https://github.com/danielcodemoz/chatlens](https://github.com/danielcodemoz/chatlens)
-- Download: `/download/ChatLens-Setup.exe`
+- Download: `https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe`
 - Release: [https://github.com/danielcodemoz/chatlens/releases/latest](https://github.com/danielcodemoz/chatlens/releases/latest)
-- Apoiar: [https://danielpro.dev/#apoiar](https://danielpro.dev/#apoiar)
+- Apoiar: [https://danielpro.dev/apoiar/](https://danielpro.dev/apoiar/)
 - Projecto: [https://danielpro.dev](https://danielpro.dev)
 
-O binário `ChatLens-Setup.exe` é produzido pelo workflow de release Windows
-e deve ser colocado em `website/download/` na publicação do sítio.
+O instalador é distribuído directamente pela release verificada do GitHub. Ao actualizar a versão, alterar as ligações e o resumo SHA-256, verificar os quatro botões e actualizar as capturas. A pasta download/ do servidor é mantida para compatibilidade.
 
 ## QA
 
