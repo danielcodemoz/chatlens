@@ -11,10 +11,10 @@ _CANDIDATES={
     "tasks":("tarefa","responsável","faça","precisamos","enviar","entregar","task","action","assigned","send","deliver"),
 }
 
-def answer(archive,question,*,chat_id=None,sender=None,start=None,end=None,language="pt"):
+def answer(archive,question,*,chat_id=None,sender=None,start=None,end=None,platform=None,language="pt"):
     text=str(question or "").strip()
     if not text or len(text)>500:raise ValueError("Enter a question up to 500 characters / Escreva uma pergunta até 500 caracteres.")
-    pt=language=="pt"; f=dict(chat_id=chat_id,sender=sender,start=start,end=end); normalized=_plain(text)
+    pt=language=="pt"; f=dict(chat_id=chat_id,sender=sender,start=start,end=end,platform=platform); normalized=_plain(text)
     quoted=re.findall(r'["“”«»]([^"“”«»]+)["“”«»]',text)
     intent=""; evidence=[]; note=""; total=archive.count(**f)
     if quoted:

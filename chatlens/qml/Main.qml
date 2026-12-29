@@ -13,7 +13,7 @@ ApplicationWindow {
     property color surface: dark ? "#22242f" : "#fdfbf8"
     property color panel: dark ? "#292b37" : "#faf7f2"
     property color ink: dark ? "#f0eee9" : "#242737"
-    property color muted: dark ? "#b3aebc" : "#6c6975"
+    property color muted: dark ? "#c4c0cc" : "#4f4d59"
     property color line: dark ? "#414251" : "#ddd6cc"
     property color accent: dark ? "#e7b66d" : "#996126"
     property color teal: dark ? "#66ddd4" : "#087f7f"
@@ -24,6 +24,7 @@ ApplicationWindow {
     property bool compact: width<980
     color: bg
     font.family: "Segoe UI"
+    font.pixelSize: 14
     palette.windowText: ink
     palette.text: ink
     palette.buttonText: ink
@@ -31,7 +32,7 @@ ApplicationWindow {
     palette.window: bg
     palette.button: surface
     palette.highlight: accent
-    palette.highlightedText: "white"
+    palette.highlightedText: dark ? "#1b140c" : "white"
     function t(pt,en) { return v.language==="pt" ? pt : en }
     function heading(page) {
         switch(page) {
@@ -53,6 +54,15 @@ ApplicationWindow {
     function scopeModel() {return [{id:-1,title:t("Todas as conversas","All conversations")}].concat(v.chats||[])}
     onActiveChanged: controller.foreground(active)
     onClosing: controller.visual_stop()
+    Shortcut { sequence: "Ctrl+F"; onActivated: { controller.set_page("search"); searchFocus.restart() } }
+    Shortcut { sequence: "Ctrl+1"; onActivated: controller.set_page("home") }
+    Shortcut { sequence: "Ctrl+2"; onActivated: controller.set_page("archive") }
+    Shortcut { sequence: "Ctrl+3"; onActivated: controller.set_page("search") }
+    Shortcut { sequence: "Ctrl+4"; onActivated: controller.set_page("ask") }
+    Shortcut { sequence: "Ctrl+5"; onActivated: controller.set_page("import") }
+    Shortcut { sequence: "Ctrl+D"; onActivated: controller.theme(win.dark?"light":"dark") }
+    Shortcut { sequence: "Ctrl+L"; onActivated: controller.language(win.v.language==="pt"?"en":"pt") }
+    Timer { id: searchFocus; interval: 80; onTriggered: { const field=win.findChild("searchInput"); if(field) field.forceActiveFocus() } }
     component Btn: UiButton { ink:win.ink;surface:win.surface;line:win.line;accent:win.accent;primaryText:win.dark?"#251a10":"white" }
     component Head: Text { color:win.ink;font.pixelSize:19;font.weight:Font.DemiBold;textFormat:Text.PlainText;wrapMode:Text.Wrap }
     component Muted: Text { color:win.muted;font.pixelSize:13;lineHeight:1.15;textFormat:Text.PlainText;wrapMode:Text.WrapAnywhere }
@@ -211,8 +221,17 @@ ApplicationWindow {
             Panel{
                 Layout.fillWidth:true
                 Head{text:win.t("Actividade recente","Recent activity")}
-                Muted{Layout.fillWidth:true;visible:!win.v.results.length;text:win.t("Ainda não tem mensagens. Importe uma exportação local ou explore o exemplo sintético.","No messages yet. Import a local export or explore the synthetic sample.")}
-                Repeater{model:(win.v.results||[]).slice(0,4);delegate:Msg{required property var modelData;Layout.fillWidth:true;row:modelData}}
+                Muted{Layout.fillWidth:true;visible:!(win.v.recent&&win.v.recent.length);text:win.t("Ainda não tem mensagens. Importe uma exportação local ou explore o exemplo sintético.","No messages yet. Import a local export or explore the synthetic sample.")}
+                Repeater{model:(win.v.recent||[]).slice(0,4);delegate:Msg{required property var modelData;Layout.fillWidth:true;row:modelData}}
+            }
+            Panel{
+                Layout.fillWidth:true
+                Head{text:win.t("Insights locais","Local insights")}
+                Muted{Layout.fillWidth:true;text:win.t("Estatísticas do âmbito actual, calculadas só no dispositivo.","Statistics for the current scope, computed only on this device.")}
+                Copy{Layout.fillWidth:true;visible:!!(win.v.insights&&win.v.insights.first);text:win.t("Primeiro / último (UTC): ","First / latest (UTC): ")+String((win.v.insights&&win.v.insights.first)||"").slice(0,19)+" / "+String((win.v.insights&&win.v.insights.latest)||"").slice(0,19)}
+                Copy{Layout.fillWidth:true;visible:!!(win.v.insights&&win.v.insights.senders_top&&win.v.insights.senders_top.length);text:win.t("Remetentes mais activos: ","Most active senders: ")+((win.v.insights&&win.v.insights.senders_top)||[]).map(function(r){return r.sender+" ("+r.count+")"}).join(", ")}
+                Repeater{model:(win.v.insights&&win.v.insights.days)||[];delegate:RowLayout{required property var modelData;Layout.fillWidth:true;Muted{text:modelData.day;Layout.preferredWidth:110}Rectangle{Layout.fillWidth:true;height:10;radius:5;color:win.panel;Rectangle{height:10;radius:5;width:Math.max(8,parent.width*Math.min(1,modelData.count/Math.max(1,(win.v.stats.count||1))));color:win.teal}}Muted{text:String(modelData.count);Layout.preferredWidth:36}}}
+                Muted{Layout.fillWidth:true;visible:!(win.v.insights&&win.v.insights.count);text:win.t("Os insights aparecem depois da primeira importação.","Insights appear after the first import.")}
             }
         }
     }
@@ -253,11 +272,18 @@ ApplicationWindow {
                     Field{id:startInput;Layout.fillWidth:true;placeholderText:win.t("Desde UTC AAAA-MM-DD","From UTC YYYY-MM-DD");text:win.v.start}
                     Field{id:endInput;Layout.fillWidth:true;placeholderText:win.t("Até UTC AAAA-MM-DD","To UTC YYYY-MM-DD");text:win.v.end}
                 }
-                RowLayout{Layout.fillWidth:true;Btn{objectName:"searchGo";primary:true;text:win.t("⌕  Pesquisar","⌕  Search");onClicked:controller.find(searchInput.text,senderInput.text,startInput.text,endInput.text)}Btn{text:win.t("Limpar","Clear");onClicked:{searchInput.text=senderInput.text=startInput.text=endInput.text="";controller.find("","","","")}}Item{Layout.fillWidth:true}}
+                GridLayout {
+                    Layout.fillWidth:true;columns:win.width<850?1:2
+                    Choice{id:platformFilter;Layout.fillWidth:true;model:["", "WhatsApp","Telegram","Slack","Teams"];displayText:currentIndex<=0?win.t("Todas as plataformas","All platforms"):currentText}
+                    Choice{id:sortFilter;Layout.fillWidth:true;model:[win.t("Mais recentes primeiro","Newest first"),win.t("Mais antigas primeiro","Oldest first")]}
+                }
+                RowLayout{Layout.fillWidth:true;Btn{objectName:"searchGo";primary:true;text:win.t("⌕  Pesquisar","⌕  Search");onClicked:controller.find_filtered(searchInput.text,senderInput.text,startInput.text,endInput.text,platformFilter.currentIndex<=0?"":platformFilter.currentText,sortFilter.currentIndex===1)}Btn{text:win.t("Limpar","Clear");onClicked:{searchInput.text=senderInput.text=startInput.text=endInput.text="";platformFilter.currentIndex=0;sortFilter.currentIndex=0;controller.find_filtered("","","","","",false)}}Item{Layout.fillWidth:true}}
+                Muted{Layout.fillWidth:true;text:win.t("Atalhos: Ctrl+F pesquisa · Ctrl+1–5 páginas · Ctrl+D tema · Ctrl+L idioma","Shortcuts: Ctrl+F search · Ctrl+1–5 pages · Ctrl+D theme · Ctrl+L language")}
             }
-            Head{Layout.fillWidth:true;text:win.v.resultTotal+" "+win.t("resultados","results")+" · "+win.v.results.length+" "+win.t("exibidos","shown")}
-            Muted{Layout.fillWidth:true;visible:!win.v.results.length;text:win.t("Não foram encontradas mensagens nesse âmbito.","No records found in this scope.")}
+            Head{Layout.fillWidth:true;text:win.v.resultTotal+" "+(win.v.resultTotal===1?win.t("resultado","result"):win.t("resultados","results"))+" · "+win.v.results.length+" "+(win.v.results.length===1?win.t("exibido","shown"):win.t("exibidos","shown"))}
+            Muted{Layout.fillWidth:true;visible:!win.v.results.length;text:win.v.searchText||win.v.sender||win.v.start||win.v.end||win.v.platform?win.t("Não foram encontradas mensagens nesse âmbito. Limpe os filtros ou alargue as datas.","No records found in this scope. Clear filters or widen the dates."):win.t("Ainda não há mensagens para pesquisar. Importe uma exportação ou abra a demonstração.","There are no messages to search yet. Import an export or open the demonstration.")}
             Repeater{model:win.v.results;delegate:Msg{required property var modelData;Layout.fillWidth:true;row:modelData}}
+            Btn{visible:!!win.v.canLoadMore;text:win.t("Mostrar mais resultados","Show more results");onClicked:controller.load_more()}
         }
     }
     Component {
@@ -469,8 +495,10 @@ ApplicationWindow {
         id:aboutPage
         ColumnLayout{spacing:14;Panel{Layout.fillWidth:true
             RowLayout{Layout.fillWidth:true;Image{source:"logo.svg";Layout.preferredWidth:68;Layout.preferredHeight:68}ColumnLayout{Head{text:"ChatLens 0.1.0"}Muted{text:win.t("DanielPro · Arquivo de evidências","DanielPro · Evidence archive")}}}
-            Copy{Layout.fillWidth:true;text:win.t("O primeiro protótipo funcional reúne importação local, pesquisa SQLite FTS5, perguntas determinísticas, relatórios PDF/Word e modo visual delimitado.","The first functional prototype combines local import, SQLite FTS5 search, deterministic questions, PDF/Word reports and scoped visual mode.")}
+            Copy{Layout.fillWidth:true;text:win.t("O ChatLens é 100% Open Source (Licença MIT). Reúne importação local, pesquisa SQLite FTS5, perguntas determinísticas, relatórios PDF/Word e modo visual delimitado.","ChatLens is 100% Open Source (MIT License). It combines local import, SQLite FTS5 search, deterministic questions, PDF/Word reports and scoped visual mode.")}
+            Copy{Layout.fillWidth:true;text:"https://github.com/danielcodemoz/chatlens"}
             Muted{Layout.fillWidth:true;text:win.t("Não autentica a origem dos ficheiros nem confirma que o histórico é completo. Os resultados exigem revisão humana. O modo visual externo é somente uma demonstração sem acesso às aplicações reais.","Does not authenticate source files or confirm a complete history. Results require human review. External visual mode is only a demonstration with no real app access.")}
+            Muted{Layout.fillWidth:true;text:win.t("Atalhos: Ctrl+F pesquisa, Ctrl+1 Início, Ctrl+2 Conversas, Ctrl+3 Evidências, Ctrl+4 Perguntar, Ctrl+5 Importar, Ctrl+D tema, Ctrl+L idioma.","Shortcuts: Ctrl+F search, Ctrl+1 Home, Ctrl+2 Conversations, Ctrl+3 Evidence, Ctrl+4 Ask, Ctrl+5 Import, Ctrl+D theme, Ctrl+L language.")}
         }}
     }
 }

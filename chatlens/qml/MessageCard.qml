@@ -41,6 +41,15 @@ Rectangle {
                 Accessible.name: card.language==="pt" ? "Seleccionar excerto" : "Select excerpt"
                 onClicked:card.selectionChanged(card.row.id,checked)
             }
+            Button {
+                visible: !!card.row && card.row.id!==undefined
+                text: card.language==="pt" ? "Copiar" : "Copy"
+                implicitHeight: 30
+                Accessible.name: card.language==="pt" ? "Copiar citação" : "Copy citation"
+                onClicked: controller.copy_citation(card.row.id)
+                contentItem: Text { text: parent.text; color: card.ink; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                background: Rectangle { radius: 8; color: card.surface; border.color: card.line }
+            }
         }
         Text { Layout.fillWidth:true; text:card.row.body||"";color:card.ink;font.pixelSize:15;lineHeight:1.2;wrapMode:Text.WrapAnywhere;textFormat:Text.PlainText }
         Rectangle { Layout.fillWidth:true;height:1;color:card.line }

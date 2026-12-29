@@ -26,7 +26,8 @@ DEMO_TEXT="""13/12/2026, 10:00 - Ana (demo): Bom dia, equipa. Precisamos de conc
 
 class JobSignals(QObject): finished=Signal(object,object)
 class Job(QRunnable):
-    def __init__(self,fn):super().__init__();self.fn=fn;self.signals=JobSignals()
+    def __init__(self,fn):
+        super().__init__();self.fn=fn;self.signals=JobSignals();self.setAutoDelete(False)
     def run(self):
         try:self.signals.finished.emit(self.fn(),None)
         except Exception as e:self.signals.finished.emit(None,str(e)[:350])
@@ -48,7 +49,8 @@ class Controller(QObject):
         except (OSError,ValueError,KeyError,TypeError):pass
         self.real_archive=Archive(self.data_dir/"archive.sqlite3");self.archive=self.real_archive;self.demo=False
         self.selected_chat=None;self.page="home";self.search_text="";self.sender="";self.start="";self.end=""
-        self.rows=[];self.total=0;self.report=None;self.question="";self.stats={};self.chats=[];self.sources=[];self.senders=[]
+        self.platform="";self.sort_asc=False;self.result_limit=100
+        self.rows=[];self.recent=[];self.total=0;self.report=None;self.question="";self.stats={};self.insights={};self.chats=[];self.sources=[];self.senders=[]
         self.status_pt="Arquivo local pronto";self.status_en="Local archive ready";self.error="";self.import_result={}
         self.visual=VisualSession(self.archive);self.active=True;self._busy=False;self._job=None
         self.pool=QThreadPool(self);self.pool.setMaxThreadCount(1)
@@ -63,14 +65,16 @@ class Controller(QObject):
     def _refresh_provider(self):
         self.provider_status=self.providers.status(self.prefs["provider"])
     def _scope(self):
-        return dict(chat_id=self.selected_chat,sender=self.sender or None,start=self.start or None,end=self.end or None)
+        return dict(chat_id=self.selected_chat,sender=self.sender or None,start=self.start or None,end=self.end or None,platform=self.platform or None)
     def _scope_title(self):
         target=next((c["title"] for c in self.chats if c["id"]==self.selected_chat),None)
         return target or ("Todas as conversas" if self.prefs["language"]=="pt" else "All chats")
     def _refresh(self):
         self.chats=self.archive.chats();self.sources=self.archive.sources();self.senders=self.archive.senders(self.selected_chat)
         self.stats=self.archive.stats(chat_id=self.selected_chat)
-        self.rows=self.archive.search(**self._scope(),text=self.search_text,limit=100)
+        self.insights={**self.stats,"days":self.archive.activity(chat_id=self.selected_chat)}
+        self.recent=self.archive.search(chat_id=self.selected_chat,limit=8)
+        self.rows=self.archive.search(**self._scope(),text=self.search_text,limit=self.result_limit,ascending=self.sort_asc)
         self.total=self.archive.count(**self._scope(),text=self.search_text);self._show()
     def _invalidate_ai(self):
         self.ai_ids=[];self.ai_preview={};self.ai_snapshot=None;self.ai_result={}
@@ -85,8 +89,9 @@ class Controller(QObject):
                 "status":self.status_pt if p["language"]=="pt" else self.status_en,"error":self.error,
                 "stats":self.stats,"chats":self.chats,"sources":self.sources,"sourceCount":len(self.sources),
                 "selectedChat":self.selected_chat if self.selected_chat is not None else -1,"scopeTitle":self._scope_title(),
-                "senders":self.senders,"results":self.rows,"resultTotal":self.total,"searchText":self.search_text,"sender":self.sender,
-                "start":self.start,"end":self.end,"question":self.question,"answer":self.report or {},"importResult":self.import_result,
+                "senders":self.senders,"results":self.rows,"recent":self.recent,"resultTotal":self.total,"searchText":self.search_text,"sender":self.sender,
+                "start":self.start,"end":self.end,"platform":self.platform,"sortAsc":self.sort_asc,"canLoadMore":self.total>len(self.rows),
+                "insights":self.insights,"question":self.question,"answer":self.report or {},"importResult":self.import_result,
                 "visual":self.visual.snapshot(),"provider":p["provider"],"model":p["model"],"models":list(MODELS[p["provider"]]),
                 "external":p["external"],"providerStatus":self.provider_status,"aiIds":self.ai_ids,"aiPreview":self.ai_preview,"aiResult":self.ai_result}
     def _job_run(self,fn,done,pt,en):
@@ -119,25 +124,47 @@ class Controller(QObject):
     def select_chat(self,id_):
         if self._busy:return
         if id_!=-1 and not any(c["id"]==id_ for c in self.chats):return
-        self.visual.stop();self.selected_chat=None if id_==-1 else id_;self.search_text="";self.sender="";self.start="";self.end="";self._invalidate_report();self._refresh()
+        self.visual.stop();self.selected_chat=None if id_==-1 else id_;self.search_text="";self.sender="";self.start="";self.end="";self.platform="";self.sort_asc=False;self.result_limit=100;self._invalidate_report();self._refresh()
     @Slot(str,str,str,str)
     def find(self,text,sender,start,end):
+        self.find_filtered(text,sender,start,end,self.platform,self.sort_asc)
+    @Slot(str,str,str,str,str,bool)
+    def find_filtered(self,text,sender,start,end,platform,sort_asc):
         self.error=""
         try:
             if len(text)>500:raise ValueError("Search limited to 500 characters / Pesquisa limitada a 500 caracteres.")
-            f=dict(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,text=text)
-            self.rows=self.archive.search(**f,limit=100);self.total=self.archive.count(**f)
+            if platform and platform not in ("WhatsApp","Telegram","Slack","Teams"):raise ValueError("Unknown platform / Plataforma desconhecida.")
+            self.result_limit=100;self.platform=platform or "";self.sort_asc=bool(sort_asc)
+            f=dict(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,platform=self.platform or None,text=text)
+            self.rows=self.archive.search(**f,limit=self.result_limit,ascending=self.sort_asc);self.total=self.archive.count(**f)
             self.search_text,self.sender,self.start,self.end=text,sender,start,end;self._invalidate_report()
             self._status("Pesquisa local concluída","Local search complete")
         except Exception as e:self.error=str(e)[:350];self._show()
+    @Slot()
+    def load_more(self):
+        if self.total<=len(self.rows):return
+        self.result_limit=min(200,self.result_limit+100)
+        f=dict(chat_id=self.selected_chat,sender=self.sender or None,start=self.start or None,end=self.end or None,platform=self.platform or None,text=self.search_text)
+        try:
+            self.rows=self.archive.search(**f,limit=self.result_limit,ascending=self.sort_asc);self.total=self.archive.count(**f);self._show()
+        except Exception as e:self.error=str(e)[:350];self._show()
+    @Slot(int)
+    def copy_citation(self,message_id):
+        rows=self.archive.by_ids([message_id])
+        if not rows:return
+        row=rows[0]
+        text=f"{row['sender']} · {row['raw_time']} · UTC {row['time_utc']}\n{row['body']}\n{row.get('source','')} · {row.get('locator','')} · SHA-256 {row.get('source_digest','')}"
+        from PySide6.QtWidgets import QApplication
+        QApplication.clipboard().setText(text)
+        self._status("Citação copiada","Citation copied")
     @Slot(str,str,str,str)
     def ask(self,question,sender,start,end):
         if self._busy:return
         self.error=""
         try:
-            rpt=answer(self.archive,question,chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,language=self.prefs["language"])
-            new_rows=self.archive.search(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,text=self.search_text,limit=100)
-            new_total=self.archive.count(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,text=self.search_text)
+            rpt=answer(self.archive,question,chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,platform=self.platform or None,language=self.prefs["language"])
+            new_rows=self.archive.search(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,platform=self.platform or None,text=self.search_text,limit=self.result_limit,ascending=self.sort_asc)
+            new_total=self.archive.count(chat_id=self.selected_chat,sender=sender or None,start=start or None,end=end or None,platform=self.platform or None,text=self.search_text)
             self.report=rpt;self.question=question;self.sender,self.start,self.end=sender,start,end;self.rows=new_rows;self.total=new_total
             self._invalidate_ai();self._status("Resposta local preparada","Local answer ready")
         except Exception as e:self.error=str(e)[:350];self._show()
@@ -166,11 +193,11 @@ class Controller(QObject):
         demo_archive=Archive(self.data_dir/"demo.sqlite3")
         records,warnings=whatsapp(DEMO_TEXT,"Biblioteca · DEMO",date_order="DMY",zone="+02:00",locator="synthetic")
         demo_archive.import_batch(ImportBatch("WhatsApp","synthetic-demo.txt",sha256(DEMO_TEXT.encode()).hexdigest(),tuple(records),0,warnings))
-        self.archive=demo_archive;self.visual=VisualSession(demo_archive);self.demo=True;self.selected_chat=None;self.search_text=self.sender=self.start=self.end="";self._invalidate_report();self._refresh();self.page="home";self._status("Modo demonstração isolado","Isolated demonstration mode")
+        self.archive=demo_archive;self.visual=VisualSession(demo_archive);self.demo=True;self.selected_chat=None;self.search_text=self.sender=self.start=self.end="";self.platform="";self.sort_asc=False;self.result_limit=100;self._invalidate_report();self._refresh();self.page="home";self._status("Modo demonstração isolado","Isolated demonstration mode")
     @Slot()
     def demo_stop(self):
         if self._busy:return
-        self.visual.stop();self.archive=self.real_archive;self.visual=VisualSession(self.archive);self.demo=False;self.selected_chat=None;self.search_text=self.sender=self.start=self.end="";self._invalidate_report();self._refresh();self._status("Arquivo pessoal activo","Personal archive active")
+        self.visual.stop();self.archive=self.real_archive;self.visual=VisualSession(self.archive);self.demo=False;self.selected_chat=None;self.search_text=self.sender=self.start=self.end="";self.platform="";self.sort_asc=False;self.result_limit=100;self._invalidate_report();self._refresh();self._status("Arquivo pessoal activo","Personal archive active")
     @Slot(str)
     def export(self,format_):
         if format_ not in ("docx","pdf") or self._busy:return

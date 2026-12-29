@@ -13,7 +13,13 @@ dependencies = ["PySide6-Essentials==6.12.1", "shiboken6==6.12.1", "python-docx>
 chatlens = "chatlens.main:main"
 
 [project.optional-dependencies]
-test = ["pypdf>=5,<8"]
+test = ["pypdf>=5,<8", "pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["chatlens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 chatlens = ["qml/*.qml", "qml/*.svg"]

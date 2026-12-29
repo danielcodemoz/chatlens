@@ -1,0 +1,49 @@
+name: Release Windows installer
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install official Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) { throw "Official Inno Setup 6 compiler not found after install." }
+      - name: Test, freeze and compile ChatLens-Setup.exe
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Verify install, launch and uninstall
+        shell: pwsh
+        env:
+          CI: "true"
+        run: ./packaging/verify-installed.ps1
+      - name: Write SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $installer = Get-Item "dist\installer\ChatLens-Setup.exe"
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer.FullName).Hash.ToLowerInvariant()
+          "$hash  ChatLens-Setup.exe" | Set-Content -Encoding ascii dist\installer\SHA256SUMS.txt
+          Copy-Item dist\verification\installer-sha256.txt dist\installer\installer-sha256.txt -ErrorAction SilentlyContinue
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/installer/ChatLens-Setup.exe
+            dist/installer/SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

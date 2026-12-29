@@ -155,6 +155,12 @@ class Archive:
             row["senders_top"]=[dict(r) for r in c.execute("SELECT m.sender,COUNT(*) AS count"+q+" GROUP BY m.sender ORDER BY count DESC,m.sender LIMIT 8",params)]
             return row
 
+    def activity(self,*,chat_id=None,sender=None,start=None,end=None,platform=None,text="",phrase=False,limit=14):
+        where,params=self._scope(chat_id,sender,start,end,platform,text,phrase)
+        limit=max(1,min(60,int(limit)))
+        with self._connect() as c:
+            return [dict(r) for r in c.execute("SELECT substr(m.time_utc,1,10) AS day,COUNT(*) AS count FROM messages m JOIN chats c ON c.id=m.chat_id"+where+" GROUP BY day ORDER BY day DESC LIMIT ?",params+[limit])]
+
     def senders(self,chat_id=None):
         where,params=self._scope(chat_id=chat_id)
         with self._connect() as c:return [x[0] for x in c.execute("SELECT DISTINCT m.sender FROM messages m JOIN chats c ON c.id=m.chat_id"+where+" ORDER BY m.sender",params)]
