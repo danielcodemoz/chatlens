@@ -126,7 +126,7 @@ ApplicationWindow {
                                 objectName:"nav_"+modelData[0]
                                 implicitHeight:win.compact?34:43;padding:win.compact?6:12
                                 surface:"#11294c";ink:win.navInk;line:"#11294c";accent:win.navAccent;selectedFill:"#16477a";alignedLeft:!win.compact
-                                Layout.fillWidth:true;text:modelData[1]+(win.compact?"":"   "+modelData[2]);selected:win.v.page===modelData[0]
+                                Layout.fillWidth:true;Layout.minimumWidth:0;Layout.preferredWidth:navScroll.availableWidth;text:modelData[1]+(win.compact?"":"   "+modelData[2]);selected:win.v.page===modelData[0]
                                 Accessible.name:modelData[2];onClicked:controller.set_page(modelData[0])
                                 ToolTip.visible:hovered&&win.compact;ToolTip.text:modelData[2]
                             }
@@ -507,7 +507,7 @@ ApplicationWindow {
     Component {
         id:aboutPage
         ColumnLayout{spacing:14;Panel{Layout.fillWidth:true
-            RowLayout{Layout.fillWidth:true;Image{source:"logo.svg";Layout.preferredWidth:68;Layout.preferredHeight:68}ColumnLayout{Head{text:"ChatLens 0.1.1"}Muted{text:win.t("DanielPro · Arquivo de evidências","DanielPro · Evidence archive")}}}
+            RowLayout{Layout.fillWidth:true;Image{source:"logo.svg";Layout.preferredWidth:68;Layout.preferredHeight:68}ColumnLayout{Head{text:"ChatLens 0.1.2"}Muted{text:win.t("DanielPro · Arquivo de evidências","DanielPro · Evidence archive")}}}
             Copy{Layout.fillWidth:true;text:win.t("O ChatLens é 100% Open Source (Licença MIT). Reúne importação local, pesquisa SQLite FTS5, perguntas determinísticas, relatórios PDF/Word e modo visual delimitado.","ChatLens is 100% Open Source (MIT License). It combines local import, SQLite FTS5 search, deterministic questions, PDF/Word reports and scoped visual mode.")}
             Flow {
                 Layout.fillWidth: true
