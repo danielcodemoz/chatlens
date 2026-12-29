@@ -18,10 +18,14 @@ with TemporaryDirectory() as tmp:
     assert "Segoe UI" in QFontDatabase.families()
     assert all(QFontMetrics(app.font()).inFont(c) for c in "Visão geral · Conversas")
     window = engine.rootObjects()[0]
+    window.setMinimumWidth(1440)
+    window.setMinimumHeight(900)
     window.resize(1440, 900)
     window.setPosition(0, 0)
     window.requestActivate()
     QTest.qWait(500)
+    window.showNormal()
+    window.resize(1440, 900)
     c.demo_start()
     c.language("pt")
 

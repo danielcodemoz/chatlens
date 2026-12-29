@@ -205,7 +205,7 @@ ApplicationWindow {
                 gradient:Gradient{orientation:Gradient.Horizontal;GradientStop{position:0;color:"#11294c"}GradientStop{position:1;color:win.dark?"#143c66":"#164dbf"}}
                 Image {
                     id: archiveArt
-                    visible: parent.width >= 755
+                    visible: parent.width >= 660
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(286,parent.width*.30)
@@ -215,7 +215,7 @@ ApplicationWindow {
                     mipmap: true
                 }
                 ColumnLayout{id:hero;anchors.left:parent.left;anchors.right:parent.right;anchors.top:parent.top;anchors.margins:21;anchors.rightMargin:archiveArt.visible?archiveArt.width+12:21;spacing:9
-                    Text{Layout.fillWidth:true;text:win.t("Encontre a mensagem. Preserve o contexto.","Find the message. Keep the context.");font.family:"Georgia";color:"white";font.pixelSize:win.width<800?23:34;font.bold:true;wrapMode:Text.Wrap}
+                    Text{Layout.fillWidth:true;text:win.t("Encontre a mensagem. Preserve o contexto.","Find the message. Keep the context.");font.family:"Georgia";color:"white";font.pixelSize:win.width<800?23:win.width<1150?28:34;font.bold:true;wrapMode:Text.Wrap}
                     Text{Layout.fillWidth:true;text:win.t("Pesquise conversas no seu computador e exporte as mensagens com a data, o autor e a fonte.","Search conversations on your computer and export messages with dates, authors and sources.");color:"#eef5ff";font.pixelSize:15;wrapMode:Text.Wrap}
                     Flow{Layout.fillWidth:true;spacing:8
                         Btn{text:win.t("Importar conversa","Import conversation");visible:!win.v.demo;onClicked:controller.set_page("import")}
