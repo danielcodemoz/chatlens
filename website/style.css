@@ -91,9 +91,9 @@ html[data-theme=dark] .primary:hover{background:#215deb}
 .case{filter:drop-shadow(0 14px 15px #0a2f6735)}
 .cards{transform-origin:38% 76%}
 .reply{transform-origin:71% 23%}
-.reply i{position:absolute;top:16.2%;left:64.4%;width:2.35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 22%,#fff 23%,#f4faff 45%,#b3cfff 80%);box-shadow:0 3px 5px #143bb982}
-.reply i:nth-of-type(2){left:68.3%;top:16.5%}
-.reply i:nth-of-type(3){left:72.3%;top:16.8%}
+.reply i{position:absolute;top:16.2%;left:67.2%;width:2.35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 22%,#fff 23%,#f4faff 45%,#b3cfff 80%);box-shadow:0 3px 5px #143bb982}
+.reply i:nth-of-type(2){left:71.15%;top:16.5%}
+.reply i:nth-of-type(3){left:75%;top:16.8%}
 .rim{transform-origin:45.4% 40.6%;filter:drop-shadow(0 7px 5px #06284244)}
 .glass{background:linear-gradient(118deg,#d5fffa33,transparent 52%);clip-path:ellipse(14.9% 17.1% at 45.4% 40.6%)}
 .glass:after{content:"";position:absolute;inset:0;background:linear-gradient(117deg,transparent 34%,#ffffff66 42%,transparent 47%);background-position:var(--glint) 50%;background-size:300% 100%}

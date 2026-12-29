@@ -100,7 +100,7 @@ const translate=(pt,en)=>lang==='pt'?pt:en;
 const hero=$('lens'), model=$('model'), pauseHero=$('stopMotion');
 const part=selector=>model.querySelector(selector);
 const rig={root:part('.assembly'),cards:part('.cards'),beads:part('.beads'),
-  rim:part('.rim'),glass:part('.glass'),magnified:part('.glass img'),reply:part('.reply'),
+  note:part('.assembly > .note'),rim:part('.rim'),glass:part('.glass'),magnified:part('.glass img'),reply:part('.reply'),
   wa:part('.wa'),tg:part('.tg'),dots:model.querySelectorAll('.reply i')};
 let generation=0;
 let motionPaused=reduced.matches, onHero=false, ready=false, raf=0, stamp=0, played=0;
@@ -111,7 +111,7 @@ function labelMotion(){
   pauseHero.setAttribute('aria-label',pauseHero.title);
 }
 // A closed 9 s path. All offsets are fractions of the original Blender frame.
-const path=[[0,0,0,0],[.11,0,0,0],[.26,-13,-3,12],[.34,-13,-3,12],
+const path=[[0,0,0,0],[.11,0,0,0],[.26,-10.5,-3,12],[.34,-10.5,-3,12],
   [.49,0,0,0],[.56,0,0,0],[.71,9,-4,11],[.79,9,-4,11],[.94,0,0,0],[1,0,0,0]];
 function pose(u){
   const tau=Math.PI*2, theta=u*tau, wave=Math.sin(theta), bob=Math.sin(2*theta);
@@ -126,14 +126,17 @@ function pose(u){
   rig.beads.style.transform='translate('+(1.1*bob)+'%,'+(wave*3)+'%)';
   rig.dots.forEach((el,i)=>{const lift=Math.pow(Math.max(0,Math.sin(4*theta-i*.78)),4);
     el.style.transform='translateY('+(-lift*38)+'%) scale('+(1+.12*lift)+')'});
+  // The matching card follows the search just enough to keep the word legible.
+  const drift='translate('+(x*.64)+'%,'+(y*.36)+'%)';
+  rig.note.style.transform=drift;
   rig.rim.style.transform='translate('+x+'%,'+y+'%) rotate('+angle+'deg)';
   const axis=(45.4+x)+'% '+(40.6+y)+'%';
   rig.glass.style.clipPath='ellipse(14.9% 17.2% at '+axis+')';
   rig.magnified.style.transformOrigin=axis;
-  rig.magnified.style.transform='scale('+(1.09+.035*Math.cos(2*theta))+')';
+  rig.magnified.style.transform='scale('+(1.09+.035*Math.cos(2*theta))+') '+drift;
   rig.glass.style.setProperty('--glint',(50+44*wave)+'%');
   // Each export source advances as the magnifier passes its card.
-  const wa=Math.max(0,-x/13),tg=Math.max(0,x/9);
+  const wa=Math.max(0,-x/10.5),tg=Math.max(0,x/9);
   rig.wa.style.transform='translate('+(-wa*12)+'%,'+(-wave*16)+'%) rotateY('+(16-wa*17)+'deg) rotate('+(-10+wa*13)+'deg) scale('+(.87+wa*.3)+')';
   rig.tg.style.transform='translate('+(tg*13)+'%,'+(wave*19)+'%) rotateY('+(-19+tg*20)+'deg) rotate('+(8-tg*15)+'deg) scale('+(.87+tg*.3)+')';
 }
