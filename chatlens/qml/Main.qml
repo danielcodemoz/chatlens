@@ -9,17 +9,17 @@ ApplicationWindow {
     title: "ChatLens"
     property var v: controller.view
     property bool dark: v.theme==="dark"
-    property color bg: dark ? "#171820" : "#f5f2ed"
-    property color surface: dark ? "#22242f" : "#fdfbf8"
-    property color panel: dark ? "#292b37" : "#faf7f2"
-    property color ink: dark ? "#f0eee9" : "#242737"
-    property color muted: dark ? "#c4c0cc" : "#4f4d59"
-    property color line: dark ? "#414251" : "#ddd6cc"
-    property color accent: dark ? "#e7b66d" : "#996126"
-    property color teal: dark ? "#66ddd4" : "#087f7f"
-    property color navSurface: dark ? "#252637" : "#34364b"
+    property color bg: dark ? "#0b1528" : "#f3f8f7"
+    property color surface: dark ? "#12243b" : "#ffffff"
+    property color panel: dark ? "#172e47" : "#f9fbff"
+    property color ink: dark ? "#eff8ff" : "#102441"
+    property color muted: dark ? "#b9cce0" : "#496179"
+    property color line: dark ? "#2b4761" : "#d7e5eb"
+    property color accent: dark ? "#91c0ff" : "#174bd2"
+    property color teal: dark ? "#66ddd4" : "#00756e"
+    property color navSurface: dark ? "#0a1730" : "#11294c"
     property color navInk: "#f7f6f3"
-    property color navAccent: "#e9b675"
+    property color navAccent: "#52e5cd"
     property color supervise: "#18cfc9"
     property bool compact: width<980
     color: bg
@@ -32,7 +32,7 @@ ApplicationWindow {
     palette.window: bg
     palette.button: surface
     palette.highlight: accent
-    palette.highlightedText: dark ? "#1b140c" : "white"
+    palette.highlightedText: dark ? "#0e2242" : "white"
     function t(pt,en) { return v.language==="pt" ? pt : en }
     function heading(page) {
         switch(page) {
@@ -62,8 +62,8 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+5"; onActivated: controller.set_page("import") }
     Shortcut { sequence: "Ctrl+D"; onActivated: controller.theme(win.dark?"light":"dark") }
     Shortcut { sequence: "Ctrl+L"; onActivated: controller.language(win.v.language==="pt"?"en":"pt") }
-    Timer { id: searchFocus; interval: 80; onTriggered: { const field=win.findChild("searchInput"); if(field) field.forceActiveFocus() } }
-    component Btn: UiButton { ink:win.ink;surface:win.surface;line:win.line;accent:win.accent;primaryText:win.dark?"#251a10":"white" }
+    Timer { id: searchFocus; interval: 80; onTriggered: { const field=win.v.page==="search" && pageLoader.item && pageLoader.item.queryField; if(field) field.forceActiveFocus() } }
+    component Btn: UiButton { ink:win.ink;surface:win.surface;line:win.line;accent:win.accent;primaryText:win.dark?"#0e2242":"white" }
     component Head: Text { color:win.ink;font.pixelSize:19;font.weight:Font.DemiBold;textFormat:Text.PlainText;wrapMode:Text.Wrap }
     component Muted: Text { color:win.muted;font.pixelSize:13;lineHeight:1.15;textFormat:Text.PlainText;wrapMode:Text.WrapAnywhere }
     component Copy: Text { color:win.ink;font.pixelSize:15;lineHeight:1.2;textFormat:Text.PlainText;wrapMode:Text.WrapAnywhere }
@@ -103,7 +103,7 @@ ApplicationWindow {
         anchors.fill:parent;spacing:0
         Rectangle {
             Layout.preferredWidth:win.compact?70:230;Layout.fillHeight:true;color:win.navSurface
-            gradient:Gradient{GradientStop{position:0;color:win.dark?"#2d2f43":"#3c3e56"}GradientStop{position:1;color:win.dark?"#222331":"#292b3d"}}
+            gradient:Gradient{GradientStop{position:0;color:win.dark?"#0e2242":"#12315c"}GradientStop{position:1;color:win.dark?"#07152d":"#091a38"}}
             ColumnLayout {
                 anchors.fill:parent;anchors.margins:win.compact?8:16;spacing:11
                 RowLayout {
@@ -111,10 +111,10 @@ ApplicationWindow {
                     Image { source:"logo.svg";Layout.preferredWidth:42;Layout.preferredHeight:42;fillMode:Image.PreserveAspectFit }
                     ColumnLayout { visible:!win.compact;Layout.fillWidth:true;spacing:2
                         Text{text:"ChatLens";color:win.navInk;font.pixelSize:23;font.bold:true}
-                        Text{text:win.t("Arquivo de conversas","Conversation archive");color:"#d2d0dd";font.pixelSize:11}
+                        Text{text:win.t("Arquivo de conversas","Conversation archive");color:"#b4cde5";font.pixelSize:11}
                     }
                 }
-                Muted { Layout.fillWidth:true;visible:!win.compact;text:win.t("ESPAÇO DE TRABALHO","WORKSPACE");color:"#d2d0dd";font.pixelSize:11;font.bold:true;Layout.topMargin:13 }
+                Muted { Layout.fillWidth:true;visible:!win.compact;text:win.t("ESPAÇO DE TRABALHO","WORKSPACE");color:"#b4cde5";font.pixelSize:11;font.bold:true;Layout.topMargin:13 }
                 ScrollView {
                     id:navScroll;Layout.fillHeight:true;Layout.fillWidth:true;clip:true;ScrollBar.horizontal.policy:ScrollBar.AlwaysOff
                     ColumnLayout {
@@ -125,7 +125,7 @@ ApplicationWindow {
                                 required property var modelData
                                 objectName:"nav_"+modelData[0]
                                 implicitHeight:win.compact?34:43;padding:win.compact?6:12
-                                surface:"#34364b";ink:win.navInk;line:"#34364b";accent:win.navAccent;selectedFill:"#515169";alignedLeft:!win.compact
+                                surface:"#11294c";ink:win.navInk;line:"#11294c";accent:win.navAccent;selectedFill:"#16477a";alignedLeft:!win.compact
                                 Layout.fillWidth:true;text:modelData[1]+(win.compact?"":"   "+modelData[2]);selected:win.v.page===modelData[0]
                                 Accessible.name:modelData[2];onClicked:controller.set_page(modelData[0])
                                 ToolTip.visible:hovered&&win.compact;ToolTip.text:modelData[2]
@@ -133,7 +133,7 @@ ApplicationWindow {
                         }
                     }
                 }
-                Rectangle{Layout.fillWidth:true;height:1;color:"#505166"}
+                Rectangle{Layout.fillWidth:true;height:1;color:"#285079"}
                 Text { Layout.fillWidth:true;text:win.compact?"●":win.t("●   Arquivo offline","●   Offline archive");color:"#71d9ce";font.pixelSize:12;font.bold:true;horizontalAlignment:win.compact?Text.AlignHCenter:Text.AlignLeft }
             }
         }
@@ -182,7 +182,8 @@ ApplicationWindow {
                 id: scroll;Layout.fillWidth:true;Layout.fillHeight:true;clip:true;ScrollBar.horizontal.policy:ScrollBar.AlwaysOff
                 ColumnLayout {
                     width:scroll.availableWidth;spacing:0
-                    Loader { id:pageLoader; Layout.fillWidth:true; Layout.margins:20; sourceComponent: win.v.page==="home"?homePage:win.v.page==="archive"?archivePage:win.v.page==="search"?searchPage:win.v.page==="ask"?askPage:win.v.page==="import"?importPage:win.v.page==="visual"?visualPage:win.v.page==="settings"?settingsPage:aboutPage }
+                    Loader { id:pageLoader; onLoaded: { if(scroll.contentItem) scroll.contentItem.contentY = 0 }
+                        Layout.fillWidth:true; Layout.margins:20; sourceComponent: win.v.page==="home"?homePage:win.v.page==="archive"?archivePage:win.v.page==="search"?searchPage:win.v.page==="ask"?askPage:win.v.page==="import"?importPage:win.v.page==="visual"?visualPage:win.v.page==="settings"?settingsPage:aboutPage }
                 }
             }
             Rectangle {
@@ -201,10 +202,21 @@ ApplicationWindow {
             spacing:16
             Rectangle {
                 Layout.fillWidth:true;implicitHeight:hero.implicitHeight+42;radius:19
-                gradient:Gradient{orientation:Gradient.Horizontal;GradientStop{position:0;color:"#34364b"}GradientStop{position:1;color:win.dark?"#665238":"#88623e"}}
-                ColumnLayout{id:hero;anchors.left:parent.left;anchors.right:parent.right;anchors.top:parent.top;anchors.margins:21;spacing:9
-                    Text{Layout.fillWidth:true;text:win.t("O seu arquivo. A sua perspectiva.","Your archive. Your perspective.");color:"white";font.pixelSize:win.width<800?23:34;font.bold:true;wrapMode:Text.Wrap}
-                    Text{Layout.fillWidth:true;text:win.t("Importe conversas, encontre mensagens e reveja evidências com contexto. Sem vigilância, sem envio automático.","Import conversations, find messages and examine evidence with context. No surveillance, no automatic sending.");color:"#eef5ff";font.pixelSize:15;wrapMode:Text.Wrap}
+                gradient:Gradient{orientation:Gradient.Horizontal;GradientStop{position:0;color:"#11294c"}GradientStop{position:1;color:win.dark?"#143c66":"#164dbf"}}
+                Image {
+                    id: archiveArt
+                    visible: parent.width >= 755
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.min(286,parent.width*.30)
+                    height: parent.height - 8
+                    fillMode: Image.PreserveAspectFit
+                    source: win.t("archive-pt.webp","archive-en.webp")
+                    mipmap: true
+                }
+                ColumnLayout{id:hero;anchors.left:parent.left;anchors.right:parent.right;anchors.top:parent.top;anchors.margins:21;anchors.rightMargin:archiveArt.visible?archiveArt.width+12:21;spacing:9
+                    Text{Layout.fillWidth:true;text:win.t("Encontre a mensagem. Preserve o contexto.","Find the message. Keep the context.");font.family:"Georgia";color:"white";font.pixelSize:win.width<800?23:34;font.bold:true;wrapMode:Text.Wrap}
+                    Text{Layout.fillWidth:true;text:win.t("Pesquise conversas no seu computador e exporte as mensagens com a data, o autor e a fonte.","Search conversations on your computer and export messages with dates, authors and sources.");color:"#eef5ff";font.pixelSize:15;wrapMode:Text.Wrap}
                     Flow{Layout.fillWidth:true;spacing:8
                         Btn{text:win.t("Importar conversa","Import conversation");visible:!win.v.demo;onClicked:controller.set_page("import")}
                         Btn{objectName:"demoStart";text:win.t("Experimentar demonstração","Try demonstration");visible:!win.v.demo;onClicked:controller.demo_start()}
@@ -262,10 +274,11 @@ ApplicationWindow {
     Component {
         id:searchPage
         ColumnLayout {
+            property alias queryField: searchInput
             spacing:13
             Panel {
                 Layout.fillWidth:true;Head{text:win.t("Filtrar mensagens","Filter messages")}
-                Field{id:searchInput;objectName:"searchInput";Layout.fillWidth:true;placeholderText:win.t("Ex.: relatório, prazo…","E.g. report, deadline…");text:win.v.searchText}
+                Field{id:searchInput;onAccepted:searchAction.clicked();objectName:"searchInput";Layout.fillWidth:true;placeholderText:win.t("Ex.: relatório, prazo…","E.g. report, deadline…");text:win.v.searchText}
                 GridLayout {
                     Layout.fillWidth:true;columns:win.width<850?1:3
                     Field{id:senderInput;Layout.fillWidth:true;placeholderText:win.t("Remetente exacto (opcional)","Exact sender (optional)");text:win.v.sender}
@@ -277,7 +290,7 @@ ApplicationWindow {
                     Choice{id:platformFilter;Layout.fillWidth:true;model:["", "WhatsApp","Telegram","Slack","Teams"];displayText:currentIndex<=0?win.t("Todas as plataformas","All platforms"):currentText}
                     Choice{id:sortFilter;Layout.fillWidth:true;model:[win.t("Mais recentes primeiro","Newest first"),win.t("Mais antigas primeiro","Oldest first")]}
                 }
-                RowLayout{Layout.fillWidth:true;Btn{objectName:"searchGo";primary:true;text:win.t("⌕  Pesquisar","⌕  Search");onClicked:controller.find_filtered(searchInput.text,senderInput.text,startInput.text,endInput.text,platformFilter.currentIndex<=0?"":platformFilter.currentText,sortFilter.currentIndex===1)}Btn{text:win.t("Limpar","Clear");onClicked:{searchInput.text=senderInput.text=startInput.text=endInput.text="";platformFilter.currentIndex=0;sortFilter.currentIndex=0;controller.find_filtered("","","","","",false)}}Item{Layout.fillWidth:true}}
+                RowLayout{Layout.fillWidth:true;Btn{id:searchAction;objectName:"searchGo";primary:true;text:win.t("⌕  Pesquisar","⌕  Search");onClicked:controller.find_filtered(searchInput.text,senderInput.text,startInput.text,endInput.text,platformFilter.currentIndex<=0?"":platformFilter.currentText,sortFilter.currentIndex===1)}Btn{text:win.t("Limpar","Clear");onClicked:{searchInput.text=senderInput.text=startInput.text=endInput.text="";platformFilter.currentIndex=0;sortFilter.currentIndex=0;controller.find_filtered("","","","","",false)}}Item{Layout.fillWidth:true}}
                 Muted{Layout.fillWidth:true;text:win.t("Atalhos: Ctrl+F pesquisa · Ctrl+1–5 páginas · Ctrl+D tema · Ctrl+L idioma","Shortcuts: Ctrl+F search · Ctrl+1–5 pages · Ctrl+D theme · Ctrl+L language")}
             }
             Head{Layout.fillWidth:true;text:win.v.resultTotal+" "+(win.v.resultTotal===1?win.t("resultado","result"):win.t("resultados","results"))+" · "+win.v.results.length+" "+(win.v.results.length===1?win.t("exibido","shown"):win.t("exibidos","shown"))}
@@ -401,11 +414,11 @@ ApplicationWindow {
                             Btn{primary:true;accent:"#a33c49";primaryText:"white";text:win.t("■ Parar","■ Stop");enabled:visualRoot.inSession;onClicked:controller.visual_stop()}
                         }
                         Rectangle{
-                            Layout.fillWidth:true;implicitHeight:350;radius:13;border.width:visualRoot.running?3:1;border.color:visualRoot.running?win.supervise:win.line;color:win.dark?"#1a202c":"#e9e8e5";clip:true
+                            Layout.fillWidth:true;implicitHeight:350;radius:13;border.width:visualRoot.running?3:1;border.color:visualRoot.running?win.supervise:win.line;color:win.dark?"#1a202c":"#e4f0f4";clip:true
                             ColumnLayout{
                                 anchors.fill:parent;anchors.margins:10;spacing:10
                                 Rectangle{
-                                    Layout.fillWidth:true;Layout.preferredHeight:47;radius:8;color:"#3c3e56"
+                                    Layout.fillWidth:true;Layout.preferredHeight:47;radius:8;color:"#12315c"
                                     RowLayout{anchors.fill:parent;anchors.margins:10;Text{Layout.fillWidth:true;text:visualRoot.inSession?(win.v.visual.simulated?win.t("SIMULAÇÃO · WhatsApp Web","SIMULATION · WhatsApp Web"):"ChatLens · "+win.v.visual.chat):win.t("Área de revisão","Review viewport");font.pixelSize:14;font.bold:true;color:"white";elide:Text.ElideRight}Text{text:win.t("SÓ LEITURA","READ ONLY");color:"#a2ebe5";font.pixelSize:11;font.bold:true}}
                                 }
                                 ScrollView{
@@ -494,9 +507,14 @@ ApplicationWindow {
     Component {
         id:aboutPage
         ColumnLayout{spacing:14;Panel{Layout.fillWidth:true
-            RowLayout{Layout.fillWidth:true;Image{source:"logo.svg";Layout.preferredWidth:68;Layout.preferredHeight:68}ColumnLayout{Head{text:"ChatLens 0.1.0"}Muted{text:win.t("DanielPro · Arquivo de evidências","DanielPro · Evidence archive")}}}
+            RowLayout{Layout.fillWidth:true;Image{source:"logo.svg";Layout.preferredWidth:68;Layout.preferredHeight:68}ColumnLayout{Head{text:"ChatLens 0.1.1"}Muted{text:win.t("DanielPro · Arquivo de evidências","DanielPro · Evidence archive")}}}
             Copy{Layout.fillWidth:true;text:win.t("O ChatLens é 100% Open Source (Licença MIT). Reúne importação local, pesquisa SQLite FTS5, perguntas determinísticas, relatórios PDF/Word e modo visual delimitado.","ChatLens is 100% Open Source (MIT License). It combines local import, SQLite FTS5 search, deterministic questions, PDF/Word reports and scoped visual mode.")}
-            Copy{Layout.fillWidth:true;text:"https://github.com/danielcodemoz/chatlens"}
+            Flow {
+                Layout.fillWidth: true
+                spacing: 10
+                Btn { text:win.t("♡  Apoiar o ChatLens","♡  Support ChatLens"); primary:true; onClicked:Qt.openUrlExternally("https://chatlens.danielpro.dev/#apoiar") }
+                Btn { text:"GitHub ↗"; onClicked:Qt.openUrlExternally("https://github.com/danielcodemoz/chatlens") }
+            }
             Muted{Layout.fillWidth:true;text:win.t("Não autentica a origem dos ficheiros nem confirma que o histórico é completo. Os resultados exigem revisão humana. O modo visual externo é somente uma demonstração sem acesso às aplicações reais.","Does not authenticate source files or confirm a complete history. Results require human review. External visual mode is only a demonstration with no real app access.")}
             Muted{Layout.fillWidth:true;text:win.t("Atalhos: Ctrl+F pesquisa, Ctrl+1 Início, Ctrl+2 Conversas, Ctrl+3 Evidências, Ctrl+4 Perguntar, Ctrl+5 Importar, Ctrl+D tema, Ctrl+L idioma.","Shortcuts: Ctrl+F search, Ctrl+1 Home, Ctrl+2 Conversations, Ctrl+3 Evidence, Ctrl+4 Ask, Ctrl+5 Import, Ctrl+D theme, Ctrl+L language.")}
         }}
