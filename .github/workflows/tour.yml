@@ -1,0 +1,55 @@
+name: Record ChatLens tour
+on:
+  pull_request:
+    paths: ['.github/workflows/tour.yml', 'tools/record_tour.py']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tour.yml', 'tools/record_tour.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . imageio-ffmpeg==0.6.0
+      - name: Record isolated PT and EN sessions
+        env:
+          QT_QUICK_BACKEND: software
+          QT_SCALE_FACTOR: 1
+          QT_QPA_PLATFORM: windows
+        run: |
+          python tools/record_tour.py pt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/record_tour.py en
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tours
+          path: dist/tour-*.mp4
+          if-no-files-found: error
+          retention-days: 5
+  review:
+    needs: demo
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tours
+          path: website/assets
+      - name: Prepare videos for review with the website
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "codex/chatlens-tour-$GITHUB_RUN_ID"
+          git add -f website/assets/tour-{en,pt}.mp4
+          git commit -m 'Capture the real desktop app in both languages with fictional data'
+          git push origin HEAD
