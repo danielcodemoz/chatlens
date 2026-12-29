@@ -23,6 +23,10 @@ const fs = require('node:fs');
           const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           assert(overflow<=0, JSON.stringify({w,locale,mode,overflow}));
           assert((await page.getAttribute('#heroShot','src')).includes(locale+'.webp'));
+          if(w===1440 && locale==='pt' && mode==='light'){
+            const jpeg=await page.screenshot({type:'jpeg',quality:64});
+            for(const part of jpeg.toString('base64').match(/.{1,4000}/g)) console.log('DemoPreview '+part);
+          }
           if([1440,390].includes(w)) await page.screenshot({path:'preview/'+w+'-'+locale+'-'+mode+'.png'});
         }
       }
@@ -53,7 +57,10 @@ const fs = require('node:fs');
         await page.waitForFunction(()=>document.getElementById('guide').currentTime>0);
         assert((await page.getAttribute('#guide','src')).includes(locale+'.mp4'));
         await click('#dismiss');
-        assert(await page.locator('#guide').evaluate(v=>v.paused));
+        await page.waitForFunction(()=>{
+          const video=document.querySelector('#guide');
+          return !document.querySelector('#setup').open && video.paused && !video.hasAttribute('src');
+        });
       }
     }
     await page.goto('http://127.0.0.1:8056/?desktop=1#apoiar');

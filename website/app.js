@@ -54,7 +54,14 @@ document.querySelectorAll('[data-setup]').forEach(link=>{
       guide.play().catch(()=>{ /* native controls remain available */ });
   });
 });
-setup.addEventListener('close',()=>{guide.pause();guide.removeAttribute('src');guide.load()});
+setup.addEventListener('submit',()=>guide.pause());
+setup.addEventListener('cancel',()=>guide.pause());
+setup.addEventListener('close',()=>{
+  if(setup.open)return;
+  guide.pause();
+  guide.removeAttribute('src');
+  guide.load();
+});
 setup.addEventListener('click',e=>{
   const box=setup.getBoundingClientRect();
   if(e.target===setup && (e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))setup.close();
