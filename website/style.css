@@ -75,3 +75,9 @@ html[data-theme=dark] .primary:hover{background:#215deb}
 .supportCopy p,.supportCopy small{color:var(--muted)}
 .supportCopy .primary{margin-block:20px 10px}
 .supportCopy small{display:block}
+
+.hero h1>span,.hero h1 em{text-wrap:balance}
+.hero h1>span{letter-spacing:-.057em}
+.supportCopy .supportOptions{color:var(--accent2);font-size:14px;font-weight:650;margin-top:15px}
+@media(max-width:370px){.hero .actions{display:grid;grid-template-columns:1fr}.hero .primary,.hero .secondary{font-size:14px}.hero-meta{justify-content:center}}
+@media(max-height:720px){#guide{max-height:37vh}#setup{padding:14px 20px}#setup p{font-size:13px;margin-top:8px}}

@@ -16,7 +16,7 @@ O site também funciona a partir de `website/index.html`.
 ## Ligações principais
 
 - Código: [https://github.com/danielcodemoz/chatlens](https://github.com/danielcodemoz/chatlens)
-- Download: `https://github.com/danielcodemoz/chatlens/releases/download/v0.1.1/ChatLens-Setup.exe`
+- Download: `https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe`
 - Release: [https://github.com/danielcodemoz/chatlens/releases/latest](https://github.com/danielcodemoz/chatlens/releases/latest)
 - Apoiar: [https://danielpro.dev/apoiar/](https://danielpro.dev/apoiar/)
 - Projecto: [https://danielpro.dev](https://danielpro.dev)

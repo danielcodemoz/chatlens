@@ -23,15 +23,14 @@ const fs = require('node:fs');
           const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           assert(overflow<=0, JSON.stringify({w,locale,mode,overflow}));
           assert((await page.getAttribute('#heroShot','src')).includes(locale+'.webp'));
-          if(w===1440 && locale==='pt' && mode==='light'){
-            const jpeg=await page.screenshot({type:'jpeg',quality:64});
-            for(const part of jpeg.toString('base64').match(/.{1,4000}/g)) console.log('DemoPreview '+part);
-          }
           if([1440,390].includes(w)) await page.screenshot({path:'preview/'+w+'-'+locale+'-'+mode+'.png'});
         }
       }
       console.log('Layout OK',w);
     }
+    await click('#menu');
+    await click('.support');
+    await click('#supportPanel button');
     await click('#lens');await click('#back');await click('#lens');await click('#toSearch');
     assert.equal(await page.getAttribute('#tab-search','aria-selected'),'true');
     await page.setViewportSize({width:1366,height:820});

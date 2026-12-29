@@ -45,8 +45,9 @@ jobs:
           Write-Host "Setup SHA256 $hash"
       - name: Test keyboard navigation and capture gallery
         env:
-          QT_QPA_PLATFORM: offscreen
+          QT_QPA_PLATFORM: windows
           QT_QUICK_BACKEND: software
+          QT_SCALE_FACTOR: 1
         run: ./.build-venv/Scripts/python.exe packaging/gallery.py
       - uses: actions/upload-artifact@v4
         with:
