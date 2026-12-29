@@ -8,7 +8,7 @@ try {
     if ($env:CI -ne "true") { throw "Use a disposable Windows CI runner." }
     $target = Join-Path $env:RUNNER_TEMP "ChatLens-Installed-Smoke"
     if (Test-Path -LiteralPath $target) { throw "Clean test destination required." }
-    $setup = Join-Path $PWD "dist\installer\ChatLens-0.1.0-preview-win-x64-setup.exe"
+    $setup = Join-Path $PWD "dist\installer\ChatLens-Setup.exe"
     $args = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", ('/DIR="' + $target + '"'), "/TASKS=")
     $process = Start-Process $setup -ArgumentList $args -PassThru
     if (-not $process.WaitForExit(180000)) { $process.Kill(); throw "Installer timed out." }
@@ -17,7 +17,7 @@ try {
     $env:QT_QUICK_BACKEND = "software"
     $result = Join-Path $PWD "dist\verification\installed-smoke.json"
     $installed = Join-Path $target "ChatLens.exe"
-    $app = Start-Process $installed -ArgumentList @("--packaging-smoke",('"' + $result + '"')) -PassThru
+    $app = Start-Process $installed -ArgumentList @("--packaging-smoke", $result) -PassThru
     if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "Installed startup timed out." }
     if ($app.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $result)) { throw "Installed application failed." }
     if ((Get-Content -LiteralPath $result -Raw | ConvertFrom-Json).status -ne "passed") { throw "Installed application smoke not passed." }

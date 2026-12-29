@@ -17,7 +17,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed." }
     $env:QT_QPA_PLATFORM = "offscreen"
     $env:QT_QUICK_BACKEND = "software"
-    & $py -m unittest discover -s tests -v
+    & $py -m pytest tests -v
     if ($LASTEXITCODE -ne 0) { throw "Source tests failed." }
     & $py packaging/create_icon.py
     if ($LASTEXITCODE -ne 0) { throw "Icon generation failed." }
@@ -28,7 +28,7 @@ try {
     $result = Join-Path $PWD "dist\verification\frozen-smoke.json"
     Remove-Item -LiteralPath $result -ErrorAction SilentlyContinue
     $exe = Join-Path $PWD "dist\ChatLens\ChatLens.exe"
-    $p = Start-Process $exe -ArgumentList @("--packaging-smoke",('"' + $result + '"')) -PassThru
+    $p = Start-Process $exe -ArgumentList @("--packaging-smoke", $result) -PassThru
     if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Frozen startup timeout." }
     if ($p.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $result)) { throw "Frozen smoke failed." }
     if ((Get-Content -LiteralPath $result -Raw | ConvertFrom-Json).status -ne "passed") { throw "Frozen smoke not passed." }
@@ -37,7 +37,7 @@ try {
         if (-not (Test-Path -LiteralPath $iscc)) { throw "Install official Inno Setup 6.4+ before running." }
         & $iscc packaging/ChatLens.iss
         if ($LASTEXITCODE -ne 0) { throw "Installer compiler failed." }
-        $installer = Get-Item "dist\installer\ChatLens-0.1.0-preview-win-x64-setup.exe"
+        $installer = Get-Item "dist\installer\ChatLens-Setup.exe"
         Get-FileHash -Algorithm SHA256 $installer.FullName | Format-List | Out-File dist/verification/installer-sha256.txt
     }
 } finally {

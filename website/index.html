@@ -1,53 +1,196 @@
 <!doctype html>
 <html lang="pt-MZ" data-theme="light">
 <head>
-<meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="referrer" content="strict-origin">
-  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f1eb"><meta name="description" content="ChatLens — arquivo local de conversas e estúdio de evidências.">
-<title>ChatLens · Conversas com contexto</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="ChatLens — arquivo local de conversas e estúdio de evidências. 100% Open Source (Licença MIT).">
+  <meta name="author" content="DanielPro">
+  <link rel="canonical" href="https://chatlens.danielpro.dev/">
+  <title>ChatLens · Conversas com contexto</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Saltar para o conteúdo</a>
-<header class="header"><nav class="nav" aria-label="Navegação principal">
-<a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
-<button class="menu-toggle" id="menu" aria-controls="navlinks" aria-expanded="false" aria-label="Abrir menu">☰</button>
-<div class="navlinks" id="navlinks"><a href="#workflow" data-en="How it works">Como funciona</a><a href="#interface" data-en="Interface">Interface</a><a href="#privacy" data-en="Privacy">Privacidade</a><a href="#faq">FAQ</a><a class="mobile-availability" href="#availability" data-en="Availability">Disponibilidade</a></div>
-<div class="nav-actions"><div class="languages" aria-label="Idioma"><button id="pt" aria-pressed="true">PT</button><button id="en" aria-pressed="false">EN</button></div><button id="theme" aria-label="Activar tema escuro" title="Activar tema escuro"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19.4 15.8A8.4 8.4 0 0 1 8.2 4.6a8.7 8.7 0 1 0 11.2 11.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button><a href="#availability" class="primary navcta" data-en="Availability ↗">Disponibilidade ↗</a></div>
-</nav></header>
+<header class="header">
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
+    <button class="menu-toggle" id="menu" aria-controls="navlinks" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#workflow" data-en="How it works">Como funciona</a>
+      <a href="#interface" data-en="Interface">Interface</a>
+      <a href="#opensource" data-en="Open Source">Open Source</a>
+      <a href="#privacy" data-en="Privacy">Privacidade</a>
+      <a href="#faq">FAQ</a>
+      <a class="mobile-download" href="download/ChatLens-Setup.exe" data-en="Download">Descarregar</a>
+    </div>
+    <div class="nav-actions">
+      <div class="languages" aria-label="Idioma"><button id="pt" aria-pressed="true">PT</button><button id="en" aria-pressed="false">EN</button></div>
+      <button id="theme" aria-label="Activar tema escuro" title="Activar tema escuro"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19.4 15.8A8.4 8.4 0 0 1 8.2 4.6a8.7 8.7 0 1 0 11.2 11.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+      <a href="download/ChatLens-Setup.exe" class="primary navcta" data-en="Download">Descarregar</a>
+    </div>
+  </nav>
+</header>
 <main id="main">
 <section id="top" class="hero wrap">
-<div class="hero-copy"><span class="kicker"><i></i><span data-en="LOCAL CONVERSATION ARCHIVE">ARQUIVO LOCAL DE CONVERSAS</span></span>
-<h1><span data-en="Find what was said.">Encontre o que foi dito.</span><em data-en="Keep the context.">Preserve o contexto.</em></h1>
-<p class="lead" data-en="Bring authorised conversation exports together in one thoughtful workspace. Search offline, follow evidence back to its source and prepare clear reports — on your terms.">Reúna exportações de conversas autorizadas num único espaço de trabalho. Pesquise offline, reveja as evidências nas suas fontes e prepare relatórios claros, ao seu ritmo.</p>
-<div class="actions"><a class="primary" href="#interface" data-en="Explore the interface ↓">Explorar a interface ↓</a><a class="secondary" href="#workflow" data-en="See how it works">Ver como funciona</a></div>
-<div class="hero-meta"><span>✓ <span data-en="Offline core">Motor offline</span></span><span>✓ <span data-en="Traceable evidence">Evidências rastreáveis</span></span></div>
-</div>
-<div class="hero-art"><div class="hero-glow"></div><div class="app-frame"><div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span>ChatLens · 0.1.0</span><span class="demo-label" data-en="REAL DEMO">DEMO REAL</span></div>
-<button class="image-button" id="heroImage" aria-label="Ampliar captura"><img id="heroShot" src="assets/home-light.webp" width="1440" height="900" alt="Visão geral com mensagens fictícias"></button>
-<div class="frame-bottom"><span class="status-dot"></span><span data-en="Real application · fictional data">Aplicação real · dados fictícios</span><button class="text-button" id="expandHero" data-en="Enlarge ↗">Ampliar ↗</button></div></div>
-<div class="floating"><span class="glyph">⌕</span><div><small data-en="THE ORIGINAL SOURCE">A FONTE ORIGINAL</small><strong data-en="Evidence, not guesses">Evidências, não suposições</strong></div></div></div>
+  <div class="hero-copy">
+    <span class="kicker"><i></i><span data-en="100% OPEN SOURCE · MIT LICENSE">100% OPEN SOURCE · LICENÇA MIT</span></span>
+    <h1><span data-en="Find what was said.">Encontre o que foi dito.</span><em data-en="Keep the context.">Preserve o contexto.</em></h1>
+    <p class="lead" data-en="A local-first desktop archive for authorised conversation exports. Search offline, follow evidence back to its source and prepare clear reports — on your terms.">Um arquivo desktop local-first para exportações de conversas autorizadas. Pesquise offline, reveja as evidências nas fontes e prepare relatórios claros, ao seu ritmo.</p>
+    <div class="actions">
+      <a class="primary" href="download/ChatLens-Setup.exe" data-en="Download ChatLens Setup">Descarregar ChatLens Setup</a>
+      <a class="secondary" href="https://github.com/danielcodemoz/chatlens/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Latest GitHub release ↗">Última release no GitHub ↗</a>
+    </div>
+    <div class="hero-meta">
+      <span>✓ <span data-en="Offline core">Motor offline</span></span>
+      <span>✓ <span data-en="Traceable evidence">Evidências rastreáveis</span></span>
+      <span>✓ <span data-en="MIT Open Source">Open Source MIT</span></span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-glow"></div>
+    <div class="app-frame">
+      <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span>ChatLens · 0.1.0</span><span class="demo-label" data-en="REAL DEMO">DEMO REAL</span></div>
+      <button class="image-button" id="heroImage" aria-label="Ampliar captura"><img id="heroShot" src="assets/home-light.webp" width="1440" height="900" alt="Visão geral com mensagens fictícias"></button>
+      <div class="frame-bottom"><span class="status-dot"></span><span data-en="Real application · fictional data">Aplicação real · dados fictícios</span><button class="text-button" id="expandHero" data-en="Enlarge ↗">Ampliar ↗</button></div>
+    </div>
+  </div>
 </section>
-<section class="signal wrap" aria-label="Princípios"><div><span>01</span><p><b data-en="Import by choice">Importação escolhida</b><small data-en="Only files you may use.">Apenas ficheiros autorizados.</small></p></div><div><span>02</span><p><b data-en="Inspect locally">Revisão local</b><small data-en="No background monitoring.">Sem monitorização de fundo.</small></p></div><div><span>03</span><p><b data-en="Report with context">Relatórios com contexto</b><small data-en="Exact quotes and provenance.">Citações exactas e origem.</small></p></div></section>
-<section class="wrap section" id="workflow"><div class="section-head"><div><span class="eyebrow"><span>01</span> <span data-en="YOUR WORKFLOW">O SEU FLUXO DE TRABALHO</span></span><h2><span data-en="From conversation">Da conversa</span> <em data-en="to evidence.">à evidência.</em></h2></div><p data-en="Three moments, one transparent process. ChatLens works with the texts you choose to import, not live messaging sessions.">Três momentos, um processo transparente. O ChatLens trabalha com os textos que decide importar, não com sessões de mensagens em directo.</p></div>
-<div class="workflow-grid"><article class="step"><span class="step-num">01</span><div class="step-icon">↧</div><h3 data-en="Import your archive">Importe o arquivo</h3><p data-en="Select an exported file that you have permission to use. Choose the appropriate date order and time zone.">Seleccione uma exportação que tem autorização para utilizar. Escolha a ordem das datas e o fuso horário correctos.</p></article>
-<article class="step"><span class="step-num">02</span><div class="step-icon">⌕</div><h3 data-en="Search with precision">Pesquise com precisão</h3><p data-en="Find terms or filter by conversation, sender and time range; ask supported local questions about counts and candidate deadlines.">Encontre termos ou filtre por conversa, remetente e período; faça perguntas locais suportadas sobre contagens e potenciais prazos.</p></article>
-<article class="step"><span class="step-num">03</span><div class="step-icon">▤</div><h3 data-en="Review and export">Reveja e exporte</h3><p data-en="Check the original message, sender, time and source locator. Prepare Word or PDF reports with evidence and limitations.">Confira a mensagem original, remetente, data e localização da fonte. Prepare relatórios Word ou PDF com evidências e limites.</p></article></div>
-<div class="format-strip"><span class="eyebrow" data-en="MANUAL IMPORT FORMATS">FORMATOS DE IMPORTAÇÃO MANUAL</span><div class="formats"><div><b>WhatsApp</b><small>TXT · ZIP (1 TXT)</small></div><div><b>Telegram</b><small>Desktop JSON</small></div><div><b>Slack</b><small>JSON · ZIP</small></div><div><b>Teams</b><small data-en="Manual CSV">CSV manual</small></div></div><p data-en="Text only. Teams uses a manual CSV schema, not a native integration. No direct account connection.">Apenas texto. Teams usa um esquema CSV manual, não uma integração nativa. Sem ligação directa a contas.</p></div>
+
+<section class="signal wrap" aria-label="Princípios">
+  <div><span>01</span><p><b data-en="Import by choice">Importação escolhida</b><small data-en="Only files you may use.">Apenas ficheiros autorizados.</small></p></div>
+  <div><span>02</span><p><b data-en="Inspect locally">Revisão local</b><small data-en="No background monitoring.">Sem monitorização de fundo.</small></p></div>
+  <div><span>03</span><p><b data-en="Report with context">Relatórios com contexto</b><small data-en="Exact quotes and provenance.">Citações exactas e origem.</small></p></div>
 </section>
-<section class="wrap section interface" id="interface"><div class="interface-copy"><span class="eyebrow"><span>02</span> <span data-en="INSIDE THE APP">DENTRO DA APLICAÇÃO</span></span><h2><span data-en="Your archive.">O seu arquivo.</span><em data-en="Your perspective.">A sua perspectiva.</em></h2><p data-en="Explore real screens of the app, captured using an isolated, fictional conversation. No private messages are shown.">Explore ecrãs reais da aplicação, captados com uma conversa fictícia e isolada. Não são apresentadas mensagens privadas.</p><div class="gallery-copy"><span class="small-label" data-en="SELECT A SCREEN">ESCOLHA UM ECRÃ</span><div id="tabs" class="tabs" role="tablist" aria-label="Capturas da aplicação"><button role="tab" data-shot="home" aria-selected="true" aria-controls="panel" id="tab-home" data-en="Overview">Visão geral</button><button role="tab" data-shot="import" aria-selected="false" aria-controls="panel" id="tab-import" data-en="Import">Importar</button><button role="tab" data-shot="search" aria-selected="false" aria-controls="panel" id="tab-search" data-en="Search">Pesquisa</button><button role="tab" data-shot="ask" aria-selected="false" aria-controls="panel" id="tab-ask" data-en="Ask">Perguntar</button><button role="tab" data-shot="visual" aria-selected="false" aria-controls="panel" id="tab-visual" data-en="Visual mode">Modo visual</button></div></div></div>
-<div class="app-frame gallery" id="panel" role="tabpanel" aria-labelledby="tab-home"><div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span id="shotTitle">Visão geral</span><span class="demo-label">0.1.0</span></div><button class="image-button" id="galleryImage" aria-label="Ampliar captura"><img id="galleryShot" src="assets/home-light.webp" alt="Visão geral com dados fictícios" width="1440" height="900" loading="lazy"></button><div class="gallery-caption"><p id="shotDesc">Veja as conversas e mensagens registadas no âmbito escolhido. Exemplo fictício.</p><button class="text-button" id="expandGallery" data-en="Enlarge ↗">Ampliar ↗</button></div></div>
+
+<section class="wrap oss" id="opensource" aria-labelledby="oss-title">
+  <div class="oss-inner">
+    <div>
+      <span class="kicker"><i></i><span data-en="PUBLIC SOURCE CODE">CÓDIGO-FONTE PÚBLICO</span></span>
+      <h2 id="oss-title"><span data-en="ChatLens is 100% Open Source.">O ChatLens é 100% Open Source.</span> <em data-en="MIT License.">Licença MIT.</em></h2>
+      <p data-en="The complete source is published on GitHub. You may read, use, modify and share ChatLens under the MIT License.">O código-fonte completo está publicado no GitHub. Pode ler, utilizar, modificar e partilhar o ChatLens nos termos da Licença MIT.</p>
+      <p class="oss-url"><a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">https://github.com/danielcodemoz/chatlens</a></p>
+    </div>
+    <div class="oss-actions">
+      <a class="primary" href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer" data-en="Open the GitHub repository ↗">Abrir o repositório no GitHub ↗</a>
+      <a class="secondary" href="https://github.com/danielcodemoz/chatlens/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-en="Read the MIT License ↗">Ler a Licença MIT ↗</a>
+    </div>
+  </div>
 </section>
-<section class="evidence-section" id="evidence"><div class="wrap evidence-grid"><div><span class="eyebrow"><span>03</span> <span data-en="EVIDENCE BY DESIGN">EVIDÊNCIA POR CONCEPÇÃO</span></span><h2><span data-en="The answer is">A resposta é</span><em data-en="only the beginning.">só o início.</em></h2><p data-en="Supported local questions use deterministic rules and exact citations. Candidate messages are not complete findings. Check the context before drawing conclusions.">As perguntas locais suportadas usam regras determinísticas e citações exactas. Mensagens candidatas não são conclusões completas. Reveja o contexto antes de decidir.</p><a class="secondary" href="#interface" data-en="Explore the real screens ↑">Explore os ecrãs reais ↑</a></div><div class="evidence-card"><div class="evidence-top"><span class="badge" data-en="FICTIONAL EXAMPLE">EXEMPLO FICTÍCIO</span><span class="badge soft" data-en="LOCAL · READ ONLY">LOCAL · SÓ LEITURA</span></div><div class="example-question"><span class="small-label" data-en="QUESTION">PERGUNTA</span><b data-en="What are the deadlines?">Quais são os prazos?</b></div><div class="quote"><span class="quote-mark">“</span><p>Confirmado! O prazo de entrega é sexta-feira.</p><div><span>Ana (demo)</span><time datetime="2026-12-13T08:10:00Z">13/12/2026 · 08:10 UTC</time></div></div><div class="provenance"><span data-en="Source">Origem</span><b>synthetic-demo.txt · synthetic:4</b><span data-en="A candidate from the imported archive, not a guarantee of completeness.">Candidato do arquivo importado, não uma garantia de completude.</span></div></div></div></section>
-<section class="wrap section privacy" id="privacy"><div><span class="eyebrow"><span>04</span> <span data-en="PRIVACY AND CONTROL">PRIVACIDADE E CONTROLO</span></span><h2><span data-en="Designed for">Concebido para</span><em data-en="deliberate review.">revisão consciente.</em></h2><p data-en="The offline core needs no account or network connection. Your archive is stored as local, unencrypted SQLite text: protect the device and reports appropriately.">O motor offline não requer conta nem ligação à Internet. O arquivo SQLite guarda texto local não cifrado: proteja adequadamente o dispositivo e os relatórios.</p></div><div class="privacy-list"><article><span class="privacy-num">01</span><div><h3 data-en="Your scope, your confirmation">O seu âmbito, a sua confirmação</h3><p data-en="Visual mode is a manually stepped, read-only view of imported records. WhatsApp Web mode is explicitly simulated. No live app access or background reading.">O modo visual é uma vista de leitura manual e por etapas do arquivo importado. O modo WhatsApp Web é explicitamente simulado. Sem acesso a aplicações em directo ou leitura de fundo.</p></div></article><article><span class="privacy-num">02</span><div><h3 data-en="Optional external AI">IA externa opcional</h3><p data-en="Disabled by default. You preview selected excerpts and confirm each request; provider keys use a supported system vault. External requests may cost money.">Desactivada por omissão. Pré-visualiza os excertos seleccionados e confirma cada pedido; as chaves usam um cofre de sistema suportado. Pedidos externos podem implicar custos.</p></div></article><article><span class="privacy-num">03</span><div><h3 data-en="No automatic sending">Sem envios automáticos</h3><p data-en="No message sending, hidden capture, cookie access or remote control. ChatLens does not certify chat authenticity or completeness.">Sem envio de mensagens, captura oculta, acesso a cookies ou controlo remoto. O ChatLens não certifica autenticidade ou completude das conversas.</p></div></article></div></section>
-<section class="wrap section faq-section" id="faq"><div><span class="eyebrow"><span>05</span> <span data-en="QUESTIONS, ANSWERED">PERGUNTAS COM RESPOSTAS</span></span><h2><span data-en="Clarity comes">A clareza vem</span><em data-en="first.">primeiro.</em></h2></div><div class="faq-list">
-<details><summary data-en="Can ChatLens read my WhatsApp in real time?">O ChatLens lê o meu WhatsApp em tempo real?</summary><p data-en="No. You manually import a permitted export. The visual WhatsApp Web mode is a labelled simulation, not an integration.">Não. Importa manualmente uma exportação autorizada. O modo visual WhatsApp Web é uma simulação identificada, não uma integração.</p></details>
-<details><summary data-en="Do I need the Internet?">Preciso de Internet?</summary><p data-en="Offline imports, search, supported local questions and report export operate on the device. Optional external AI is separate, opt-in and requires network access.">Importações, pesquisa, perguntas locais suportadas e exportação de relatórios funcionam no dispositivo. A IA externa opcional é separada, voluntária e requer Internet.</p></details>
-<details><summary data-en="What are the import limits?">Quais são os limites de importação?</summary><p data-en="64 MB per file, 32 MB expanded text, 100,000 records and 128 KB per message. No attachments are processed.">64 MB por ficheiro, 32 MB de texto expandido, 100.000 registos e 128 KB por mensagem. Anexos não são processados.</p></details>
-<details><summary data-en="Does a report prove a conversation is genuine?">Um relatório prova que a conversa é autêntica?</summary><p data-en="No. Reports cite records in your imported files, not external authenticity or completeness. Candidate results may miss relevant messages.">Não. Os relatórios citam registos nos ficheiros importados, não autenticidade ou completude externa. Os resultados candidatos podem omitir mensagens relevantes.</p></details>
-<details><summary data-en="Can I use my ChatGPT or Claude subscription as API credits?">Posso utilizar a subscrição ChatGPT ou Claude como créditos API?</summary><p data-en="No automatic conversion is supported. Optional AI uses separate provider API keys and explicit request confirmation; provider charges and data terms apply.">Não há conversão automática. A IA opcional usa chaves API separadas e confirmação explícita de cada pedido; aplicam-se custos e condições de dados do fornecedor.</p></details>
-</div></section>
-<section class="wrap availability" id="availability"><div class="availability-inner"><div><span class="kicker"><i></i><span data-en="WINDOWS DISTRIBUTION · IN PREPARATION">DISTRIBUIÇÃO WINDOWS · EM PREPARAÇÃO</span></span><h2 data-en="A clearer way to revisit conversations.">Uma forma mais clara de revisitar conversas.</h2><p data-en="Native Windows installation and release validation are pending. Public download and pricing have not been announced.">A instalação nativa Windows e a validação de lançamento estão pendentes. O download público e os preços ainda não foram anunciados.</p></div><div class="release-card"><img src="assets/logo.svg" width="74" height="74" alt=""><b>ChatLens</b><span data-en="Desktop · PT / EN">Desktop · PT / EN</span><strong data-en="Availability in preparation">Disponibilidade em preparação</strong></div></div></section>
+
+<section class="wrap section" id="workflow">
+  <div class="section-head">
+    <div><span class="eyebrow"><span>01</span> <span data-en="YOUR WORKFLOW">O SEU FLUXO DE TRABALHO</span></span><h2><span data-en="From conversation">Da conversa</span> <em data-en="to evidence.">à evidência.</em></h2></div>
+    <p data-en="Three moments, one transparent process. ChatLens works with the texts you choose to import, not live messaging sessions.">Três momentos, um processo transparente. O ChatLens trabalha com os textos que decide importar, não com sessões de mensagens em directo.</p>
+  </div>
+  <div class="workflow-grid">
+    <article class="step"><span class="step-num">01</span><div class="step-icon">↧</div><h3 data-en="Import your archive">Importe o arquivo</h3><p data-en="Select an exported file that you have permission to use. Choose the appropriate date order and time zone.">Seleccione uma exportação que tem autorização para utilizar. Escolha a ordem das datas e o fuso horário correctos.</p></article>
+    <article class="step"><span class="step-num">02</span><div class="step-icon">⌕</div><h3 data-en="Search with precision">Pesquise com precisão</h3><p data-en="Find terms, filter by platform, conversation, sender and time range, then ask supported local questions.">Encontre termos, filtre por plataforma, conversa, remetente e período, e faça perguntas locais suportadas.</p></article>
+    <article class="step"><span class="step-num">03</span><div class="step-icon">▤</div><h3 data-en="Review and export">Reveja e exporte</h3><p data-en="Check the original message, sender, time and source locator. Copy a citation or prepare Word and PDF reports.">Confira a mensagem original, remetente, data e localização da fonte. Copie uma citação ou prepare relatórios Word e PDF.</p></article>
+  </div>
+  <div class="format-strip">
+    <span class="eyebrow" data-en="MANUAL IMPORT FORMATS">FORMATOS DE IMPORTAÇÃO MANUAL</span>
+    <div class="formats"><div><b>WhatsApp</b><small>TXT · ZIP (1 TXT)</small></div><div><b>Telegram</b><small>Desktop JSON</small></div><div><b>Slack</b><small>JSON · ZIP</small></div><div><b>Teams</b><small data-en="Manual CSV">CSV manual</small></div></div>
+    <p data-en="Text only. Teams uses a manual CSV schema, not a native integration. No direct account connection.">Apenas texto. Teams usa um esquema CSV manual, não uma integração nativa. Sem ligação directa a contas.</p>
+  </div>
+</section>
+
+<section class="wrap section interface" id="interface">
+  <div class="interface-copy">
+    <span class="eyebrow"><span>02</span> <span data-en="INSIDE THE APP">DENTRO DA APLICAÇÃO</span></span>
+    <h2><span data-en="Your archive.">O seu arquivo.</span><em data-en="Your perspective.">A sua perspectiva.</em></h2>
+    <p data-en="Explore real screens of the updated app, captured with fictional data. No private messages are shown.">Explore ecrãs reais da aplicação actualizada, captados com dados fictícios. Não são apresentadas mensagens privadas.</p>
+    <div class="gallery-copy">
+      <span class="small-label" data-en="SELECT A SCREEN">ESCOLHA UM ECRÃ</span>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Capturas da aplicação">
+        <button role="tab" data-shot="home" aria-selected="true" aria-controls="panel" id="tab-home" data-en="Overview">Visão geral</button>
+        <button role="tab" data-shot="import" aria-selected="false" aria-controls="panel" id="tab-import" data-en="Import">Importar</button>
+        <button role="tab" data-shot="search" aria-selected="false" aria-controls="panel" id="tab-search" data-en="Search">Pesquisa</button>
+        <button role="tab" data-shot="ask" aria-selected="false" aria-controls="panel" id="tab-ask" data-en="Ask">Perguntar</button>
+        <button role="tab" data-shot="visual" aria-selected="false" aria-controls="panel" id="tab-visual" data-en="Visual mode">Modo visual</button>
+        <button role="tab" data-shot="archive" aria-selected="false" aria-controls="panel" id="tab-archive" data-en="Chats">Conversas</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-frame gallery" id="panel" role="tabpanel" aria-labelledby="tab-home">
+    <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span id="shotTitle">Visão geral</span><span class="demo-label">0.1.0</span></div>
+    <button class="image-button" id="galleryImage" aria-label="Ampliar captura"><img id="galleryShot" src="assets/home-light.webp" alt="Visão geral com dados fictícios" width="1440" height="900" loading="lazy"></button>
+    <div class="gallery-caption"><p id="shotDesc">Veja as conversas e mensagens registadas no âmbito escolhido. Exemplo fictício.</p><button class="text-button" id="expandGallery" data-en="Enlarge ↗">Ampliar ↗</button></div>
+  </div>
+</section>
+
+<section class="evidence-section" id="evidence">
+  <div class="wrap evidence-grid">
+    <div>
+      <span class="eyebrow"><span>03</span> <span data-en="EVIDENCE BY DESIGN">EVIDÊNCIA POR CONCEPÇÃO</span></span>
+      <h2><span data-en="The answer is">A resposta é</span><em data-en="only the beginning.">só o início.</em></h2>
+      <p data-en="Supported local questions use deterministic rules and exact citations. Candidate messages are not complete findings. Check the context before drawing conclusions.">As perguntas locais suportadas usam regras determinísticas e citações exactas. Mensagens candidatas não são conclusões completas. Reveja o contexto antes de decidir.</p>
+      <a class="secondary" href="#interface" data-en="Explore the real screens ↑">Explore os ecrãs reais ↑</a>
+    </div>
+    <div class="evidence-card">
+      <div class="evidence-top"><span class="badge" data-en="FICTIONAL EXAMPLE">EXEMPLO FICTÍCIO</span><span class="badge soft" data-en="LOCAL · READ ONLY">LOCAL · SÓ LEITURA</span></div>
+      <div class="example-question"><span class="small-label" data-en="QUESTION">PERGUNTA</span><b data-en="What are the deadlines?">Quais são os prazos?</b></div>
+      <div class="quote"><span class="quote-mark">“</span><p>Confirmado! O prazo de entrega é sexta-feira.</p><div><span>Ana (demo)</span><time datetime="2026-12-13T08:10:00Z">13/12/2026 · 08:10 UTC</time></div></div>
+      <div class="provenance"><span data-en="Source">Origem</span><b>synthetic-demo.txt · synthetic:4</b><span data-en="A candidate from the imported archive, not a guarantee of completeness.">Candidato do arquivo importado, não uma garantia de completude.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section privacy" id="privacy">
+  <div>
+    <span class="eyebrow"><span>04</span> <span data-en="PRIVACY AND CONTROL">PRIVACIDADE E CONTROLO</span></span>
+    <h2><span data-en="Designed for">Concebido para</span><em data-en="deliberate review.">revisão consciente.</em></h2>
+    <p data-en="The offline core needs no account or network connection. Your archive is stored as local, unencrypted SQLite text: protect the device and reports appropriately.">O motor offline não requer conta nem ligação à Internet. O arquivo SQLite guarda texto local não cifrado: proteja adequadamente o dispositivo e os relatórios.</p>
+  </div>
+  <div class="privacy-list">
+    <article><span class="privacy-num">01</span><div><h3 data-en="Your scope, your confirmation">O seu âmbito, a sua confirmação</h3><p data-en="Visual mode is a manually stepped, read-only view of imported records. WhatsApp Web mode is explicitly simulated. No live app access or background reading.">O modo visual é uma vista de leitura manual e por etapas do arquivo importado. O modo WhatsApp Web é explicitamente simulado. Sem acesso a aplicações em directo ou leitura de fundo.</p></div></article>
+    <article><span class="privacy-num">02</span><div><h3 data-en="Optional external AI">IA externa opcional</h3><p data-en="Disabled by default. You preview selected excerpts and confirm each request; provider keys use a supported system vault. External requests may cost money.">Desactivada por omissão. Pré-visualiza os excertos seleccionados e confirma cada pedido; as chaves usam um cofre de sistema suportado. Pedidos externos podem implicar custos.</p></div></article>
+    <article><span class="privacy-num">03</span><div><h3 data-en="No automatic sending">Sem envios automáticos</h3><p data-en="No message sending, hidden capture, cookie access or remote control. ChatLens does not certify chat authenticity or completeness.">Sem envio de mensagens, captura oculta, acesso a cookies ou controlo remoto. O ChatLens não certifica autenticidade ou completude das conversas.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap section faq-section" id="faq">
+  <div><span class="eyebrow"><span>05</span> <span data-en="QUESTIONS, ANSWERED">PERGUNTAS COM RESPOSTAS</span></span><h2><span data-en="Clarity comes">A clareza vem</span><em data-en="first.">primeiro.</em></h2></div>
+  <div class="faq-list">
+    <details><summary data-en="Is ChatLens Open Source?">O ChatLens é Open Source?</summary><p><span data-en="Yes. ChatLens is 100% Open Source under the MIT License. The public repository is">Sim. O ChatLens é 100% Open Source, com Licença MIT. O repositório público é</span> <a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">https://github.com/danielcodemoz/chatlens</a>.</p></details>
+    <details><summary data-en="Can ChatLens read my WhatsApp in real time?">O ChatLens lê o meu WhatsApp em tempo real?</summary><p data-en="No. You manually import a permitted export. The visual WhatsApp Web mode is a labelled simulation, not an integration.">Não. Importa manualmente uma exportação autorizada. O modo visual WhatsApp Web é uma simulação identificada, não uma integração.</p></details>
+    <details><summary data-en="Do I need the Internet?">Preciso de Internet?</summary><p data-en="Offline imports, search, supported local questions and report export operate on the device. Optional external AI is separate, opt-in and requires network access.">Importações, pesquisa, perguntas locais suportadas e exportação de relatórios funcionam no dispositivo. A IA externa opcional é separada, voluntária e requer Internet.</p></details>
+    <details><summary data-en="Where do I download the Windows installer?">Onde descarrego o instalador Windows?</summary><p data-en="Use Download ChatLens Setup on this site, or the latest GitHub release. Verify the SHA-256 published with the release.">Use Descarregar ChatLens Setup neste sítio, ou a última release no GitHub. Confira o SHA-256 publicado com a release.</p></details>
+    <details><summary data-en="Does a report prove a conversation is genuine?">Um relatório prova que a conversa é autêntica?</summary><p data-en="No. Reports cite records in your imported files, not external authenticity or completeness. Candidate results may miss relevant messages.">Não. Os relatórios citam registos nos ficheiros importados, não autenticidade ou completude externa. Os resultados candidatos podem omitir mensagens relevantes.</p></details>
+  </div>
+</section>
+
+<section class="wrap availability" id="download">
+  <div class="availability-inner">
+    <div>
+      <span class="kicker"><i></i><span data-en="WINDOWS INSTALLER · OPEN SOURCE">INSTALADOR WINDOWS · OPEN SOURCE</span></span>
+      <h2 data-en="A clearer way to revisit conversations.">Uma forma mais clara de revisitar conversas.</h2>
+      <p data-en="Download the Windows setup, inspect the MIT-licensed source, or support the project. The installer is published from the public GitHub release workflow.">Descarregue o setup Windows, inspeccione o código com Licença MIT, ou apoie o projecto. O instalador é publicado pelo workflow público de releases no GitHub.</p>
+      <div class="actions">
+        <a class="primary" href="download/ChatLens-Setup.exe" data-en="Download ChatLens-Setup.exe">Descarregar ChatLens-Setup.exe</a>
+        <a class="secondary" href="https://github.com/danielcodemoz/chatlens/releases/latest" target="_blank" rel="noopener noreferrer" data-en="GitHub releases ↗">Releases no GitHub ↗</a>
+        <a class="secondary" href="https://danielpro.dev/#apoiar" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a>
+      </div>
+    </div>
+    <div class="release-card">
+      <img src="assets/logo.svg" width="74" height="74" alt="">
+      <b>ChatLens</b>
+      <span data-en="Desktop · PT / EN · MIT">Desktop · PT / EN · MIT</span>
+      <strong data-en="100% Open Source">100% Open Source</strong>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="38" height="38"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a><p data-en="Internal site preview · fictional demonstrations.">Pré-visualização interna do sítio · demonstrações fictícias.</p><a class="text-button" href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
+<footer class="wrap footer">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="38" height="38"><span><b>ChatLens<span>.</span></b><small data-en="A DANIELPRO PROJECT">UM PROJECTO DANIELPRO</small></span></a>
+  <p><span data-en="100% Open Source · MIT License">100% Open Source · Licença MIT</span> · <a href="https://github.com/danielcodemoz/chatlens" target="_blank" rel="noopener noreferrer">github.com/danielcodemoz/chatlens</a> · <a href="https://danielpro.dev" target="_blank" rel="noopener noreferrer">danielpro.dev</a> · <a href="https://danielpro.dev/#apoiar" target="_blank" rel="noopener noreferrer" data-en="Support">Apoiar</a></p>
+  <a class="text-button" href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
+</footer>
 <dialog id="lightbox" aria-label="Captura ampliada"><div class="dialog-head"><span data-en="Real application screenshot">Captura real da aplicação</span><button id="close" aria-label="Fechar captura">✕</button></div><img id="largeShot" alt="" src="assets/home-light.webp"><p data-en="Fictional demonstration data.">Dados fictícios de demonstração.</p></dialog>
-</body></html>
+</body>
+</html>

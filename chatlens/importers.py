@@ -82,6 +82,9 @@ def _epoch(value):
     try:
         number=Decimal(str(value))
         if not number.is_finite(): raise ValueError
+        # Seconds are standard; some exports store milliseconds.
+        if number.copy_abs()>=Decimal("100000000000"):
+            number=number/Decimal(1000)
         return _utc(datetime(1970,1,1,tzinfo=timezone.utc)+timedelta(microseconds=int(number*1_000_000)))
     except (InvalidOperation,ValueError,TypeError,OverflowError): raise ImportProblem("Invalid Unix timestamp / Hora Unix inválida.") from None
 
@@ -192,11 +195,14 @@ def slack(data,title,*,locator="JSON",chat_key=None,users=None):
 def teams_csv(text,*,zone="UTC",locator="CSV"):
     """User-created CSV, not a claim about native Teams export."""
     tz=_zone(zone); events=[]; reader=csv.DictReader(io.StringIO(text)); needed={"chat","sender","timestamp","text"}
-    if not reader.fieldnames or not needed.issubset(reader.fieldnames): raise ImportProblem("Required CSV: chat,sender,timestamp,text (optional message_id) / Colunas CSV obrigatórias.")
+    headers=[(name or "").strip() for name in (reader.fieldnames or [])]
+    if not headers or not needed.issubset(headers): raise ImportProblem("Required CSV: chat,sender,timestamp,text (optional message_id) / Colunas CSV obrigatórias.")
+    reader.fieldnames=headers
     for idx,m in enumerate(reader,2):
-        title=_name(m.get("chat")); raw=m.get("timestamp")
-        if not raw or not m.get("sender") or m.get("text") is None: raise ImportProblem("Missing CSV field / Campo CSV em falta.")
-        events.append(Event("Teams",title.casefold(),title,_name(m["sender"]),_check(m["text"]),raw,_iso(raw,tz),f"{locator}:{idx}",m.get("message_id") or None))
+        row={(k or "").strip():(v.strip() if isinstance(v,str) and k!="text" else v) for k,v in m.items()}
+        title=_name(row.get("chat")); raw=row.get("timestamp")
+        if not raw or not row.get("sender") or row.get("text") is None: raise ImportProblem("Missing CSV field / Campo CSV em falta.")
+        events.append(Event("Teams",title.casefold(),title,_name(row["sender"]),_check(row["text"]),raw,_iso(raw,tz),f"{locator}:{idx}",row.get("message_id") or None))
         if len(events)>MAX_MESSAGES: raise ImportProblem("Message limit exceeded / Limite de mensagens excedido.")
     if not events: raise ImportProblem("Empty CSV / CSV vazio.")
     return events,("User-created CSV; not native Teams history verification.",)
@@ -215,8 +221,15 @@ def _json(data):
 
 def import_file(path,platform,*,title=None,date_order="auto",zone="UTC"):
     path=Path(path)
-    if path.stat().st_size>MAX_FILE: raise ImportProblem("File exceeds 64 MB / Ficheiro excede 64 MB.")
-    data=path.read_bytes()
+    try:
+        size=path.stat().st_size
+    except OSError:
+        raise ImportProblem("File not found or unreadable / Ficheiro não encontrado ou ilegível.") from None
+    if size>MAX_FILE: raise ImportProblem("File exceeds 64 MB / Ficheiro excede 64 MB.")
+    try:
+        data=path.read_bytes()
+    except OSError:
+        raise ImportProblem("File not found or unreadable / Ficheiro não encontrado ou ilegível.") from None
     if len(data)>MAX_FILE: raise ImportProblem("File exceeds 64 MB / Ficheiro excede 64 MB.")
     digest=sha256(data).hexdigest(); ext=path.suffix.lower(); ignored=0; warnings=(); records=[]
     title=title or _name(re.sub(r"^(WhatsApp Chat with |Conversa do WhatsApp com )","",path.stem,flags=re.I))
@@ -233,15 +246,19 @@ def import_file(path,platform,*,title=None,date_order="auto",zone="UTC"):
                     if len(chosen)!=1: raise ImportProblem("WhatsApp ZIP must have exactly one TXT / ZIP WhatsApp deve ter um TXT.")
                     selected=chosen[0]; ignored=len(members)-1
                     if selected.file_size>MAX_EXPANDED: raise ImportProblem("Expanded TXT exceeds 32 MB / TXT excede 32 MB.")
-                    records,warnings=whatsapp(_decode(z.read(selected)),title,date_order=date_order,zone=zone,locator=selected.filename)
+                    raw=z.read(selected)
+                    if len(raw)>MAX_EXPANDED: raise ImportProblem("Expanded TXT exceeds 32 MB / TXT excede 32 MB.")
+                    records,warnings=whatsapp(_decode(raw),title,date_order=date_order,zone=zone,locator=selected.filename)
                 elif platform=="Slack":
                     chosen=[m for m in members if re.fullmatch(r"[^/]+/\d{4}-\d{2}-\d{2}\.json",m.filename)]
                     meta=[m for m in members if m.filename in {"users.json","channels.json"}]
                     if not chosen: raise ImportProblem("No Slack channel date JSON / ZIP sem JSON diário Slack.")
                     if sum(m.file_size for m in chosen+meta)>MAX_EXPANDED: raise ImportProblem("Expanded JSON exceeds 32 MB / JSON excede 32 MB.")
-                    users={}; channels={}
+                    users={}; channels={}; expanded=0
                     for m in meta:
-                        values=_json(z.read(m))
+                        raw=z.read(m); expanded+=len(raw)
+                        if expanded>MAX_EXPANDED: raise ImportProblem("Expanded JSON exceeds 32 MB / JSON excede 32 MB.")
+                        values=_json(raw)
                         if not isinstance(values,list): continue
                         for item in values:
                             if not isinstance(item,dict) or not item.get("id"): continue
@@ -249,7 +266,9 @@ def import_file(path,platform,*,title=None,date_order="auto",zone="UTC"):
                             elif item.get("name"): channels[str(item["name"])]=str(item["id"])
                     for m in sorted(chosen,key=lambda m:m.filename):
                         channel=PurePosixPath(m.filename).parts[0]
-                        entries,_=slack(_json(z.read(m)),channel,locator=m.filename,chat_key=channels.get(channel),users=users)
+                        raw=z.read(m); expanded+=len(raw)
+                        if expanded>MAX_EXPANDED: raise ImportProblem("Expanded JSON exceeds 32 MB / JSON excede 32 MB.")
+                        entries,_=slack(_json(raw),channel,locator=m.filename,chat_key=channels.get(channel),users=users)
                         records.extend(entries)
                         if len(records)>MAX_MESSAGES: raise ImportProblem("Message limit exceeded / Limite de mensagens excedido.")
                     ignored=len(members)-len(chosen)-len(meta)
