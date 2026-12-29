@@ -1,1 +1,1 @@
-Os novos downloads utilizam a release versionada em https://github.com/danielcodemoz/chatlens/releases. A pasta no servidor mantém ficheiros históricos. Não adicionar binários ao repositório.
+O site usa windows/v0.1.2/ChatLens-Setup.exe, preparado durante a distribuição. A pasta download/ no servidor mantém os ficheiros históricos.

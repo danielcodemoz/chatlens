@@ -21,7 +21,7 @@ O site também funciona a partir de `website/index.html`.
 - Apoiar: [https://danielpro.dev/apoiar/](https://danielpro.dev/apoiar/)
 - Projecto: [https://danielpro.dev](https://danielpro.dev)
 
-O instalador é distribuído directamente pela release verificada do GitHub. Ao actualizar a versão, alterar as ligações e o resumo SHA-256, verificar os quatro botões e actualizar as capturas. A pasta download/ do servidor é mantida para compatibilidade.
+O site serve o instalador da release verificada em `/windows/v0.1.2/ChatLens-Setup.exe`. O GitHub é a origem e alternativa. O workflow ChatLens website prepara o binário testado para publicação no ramo codex/chatlens-dist-<run_id> em cada alteração do site na main. Publicar com dots-deploy chatlens e o SHA desse ramo após verificar o ficheiro e o resultado do Chromium. O binário não entra no histórico de main. Ao actualizar a versão, alterar as ligações e o resumo SHA-256, verificar os quatro botões e actualizar as capturas. A pasta download/ do servidor é mantida para compatibilidade.
 
 ## QA
 

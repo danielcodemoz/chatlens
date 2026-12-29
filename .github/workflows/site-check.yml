@@ -1,5 +1,8 @@
 name: ChatLens website
 on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/checks/site.cjs', '.github/workflows/site-check.yml']
   pull_request:
     paths: ['website/**', '.github/checks/site.cjs', '.github/workflows/site-check.yml']
 permissions:
@@ -24,6 +27,15 @@ jobs:
           sha256sum ChatLens-Setup.exe
           grep -Fq "$(cut -d ' ' -f1 SHA256SUMS.txt)" "$GITHUB_WORKSPACE/website/index.html"
           head -c 2 ChatLens-Setup.exe | grep -q MZ
+          release="${setup%/*}"
+          mkdir -p "$GITHUB_WORKSPACE/website/windows/${release##*/}"
+          cp ChatLens-Setup.exe "$GITHUB_WORKSPACE/website/windows/${release##*/}/"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: verified-installer
+          path: website/windows/
+          retention-days: 2
       - name: Test desktop, mobile, both themes, downloads and support
         run: |
           npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
@@ -35,3 +47,30 @@ jobs:
           name: site-preview
           path: preview/
           retention-days: 5
+
+  distribution:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: chromium
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-installer
+          path: website/windows
+      - name: Stage the exact tested file on an immutable distribution branch
+        run: |
+          set -eu
+          file=$(find website/windows -type f -name ChatLens-Setup.exe -print -quit)
+          test -n "$file"
+          sha256sum "$file"
+          grep -qF "$(sha256sum "$file" | cut -d ' ' -f1)" website/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "codex/chatlens-dist-$GITHUB_RUN_ID"
+          git add -f "$file"
+          git commit -m 'Include verified release payload for static hosting only'
+          git push origin HEAD
+          git rev-parse HEAD
