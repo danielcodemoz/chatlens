@@ -6,7 +6,7 @@ const fs = require('node:fs');
   const browser = await chromium.launch({ channel:'chrome', headless:true });
   try {
     const page = await browser.newPage();
-    page.setDefaultTimeout(7000);
+    page.setDefaultTimeout(18000);
     const errors = [];
     page.on('pageerror', e=>errors.push(e.message));
     page.on('response', r=>{if(r.status()>=400) errors.push(r.status()+' '+r.url())});
@@ -45,14 +45,20 @@ const fs = require('node:fs');
     await click('#supportPanel button');
     const links = page.locator('[data-setup]');
     assert.equal(await links.count(),4);
-    await page.route('**/ChatLens-Setup.exe', r=>r.fulfill({status:200,headers:{'content-disposition':'attachment; filename=ChatLens-Setup.exe'},body:'download probe'}));
+    const hash=require('node:crypto').createHash;
+    const digest=await page.locator('.digest').textContent();
     for (const locale of ['pt','en']) {
       await click('#'+locale);
       for (let i=0;i<4;i++){
         const link=links.nth(i);
-        assert((await link.getAttribute('href')).startsWith('https://github.com/danielcodemoz/chatlens/releases/download/'));
+        assert((await link.getAttribute('href')).startsWith('windows/v'));
+        assert.equal(await link.getAttribute('download'),'ChatLens-Setup.exe');
         const [download]=await Promise.all([page.waitForEvent('download'),link.evaluate(a=>a.click())]);
         assert.equal(download.suggestedFilename(),'ChatLens-Setup.exe');
+        const file=await download.path();
+        assert(digest.includes(hash('sha256').update(fs.readFileSync(file)).digest('hex')));
+        assert.equal(new URL(page.url()).origin,'http://127.0.0.1:8056');
+        await download.delete();
         await page.waitForFunction(()=>document.getElementById('guide').currentTime>0);
         assert((await page.getAttribute('#guide','src')).includes(locale+'.mp4'));
         await click('#dismiss');

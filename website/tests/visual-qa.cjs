@@ -15,7 +15,7 @@ assert.equal(await run('Array.from(document.images).filter(i=>i.complete&&i.natu
 assert.equal(await run('Array.from(document.querySelectorAll(\'[href^="#"]\')).filter(a=>!document.getElementById(a.getAttribute("href").slice(1))).length'),0);
 assert.ok(await run('document.body.innerText.includes("100% Open Source")||document.body.innerText.includes("100% OPEN SOURCE")'));
 assert.ok(await run('Array.from(document.querySelectorAll("a[href]")).some(a=>a.getAttribute("href")==="https://github.com/danielcodemoz/chatlens")'));
-assert.ok(await run('Array.from(document.querySelectorAll("a[href]")).some(a=>a.getAttribute("href")==="https://github.com/danielcodemoz/chatlens/releases/download/v0.1.2/ChatLens-Setup.exe")'));
+assert.ok(await run('Array.from(document.querySelectorAll("a[href]")).some(a=>a.getAttribute("href")==="windows/v0.1.2/ChatLens-Setup.exe")'));
 assert.ok(await run('Array.from(document.querySelectorAll("a[href]")).some(a=>a.getAttribute("href")==="https://danielpro.dev/apoiar/")'));
 assert.equal(await run('/private preview|pré-visualização interna|repositório privado|internal site preview/i.test(document.body.innerText)'),false);checks+=9;
 if(width===1440&&theme==='light'&&lang==='pt'){fs.writeFileSync(path.join(out,'hero-1440-light.png'),(await win.webContents.capturePage()).toPNG());}
