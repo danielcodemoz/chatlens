@@ -11,6 +11,29 @@ const source="https://chatlens.danielpro.dev/";
     page.on("pageerror",e=>errors.push(e.message));
     await page.goto(source,{waitUntil:"domcontentloaded"});
     await page.getByRole('button',{name:'PT',exact:true}).click();
+    await page.locator('#lens.ready').waitFor();
+    assert.equal(await page.locator('#model .network svg').count(),2);
+    const first=await page.locator('.rim').evaluate(el=>el.style.transform);
+    await page.waitForFunction(old=>document.querySelector('.rim').style.transform!==old,first);
+    console.log("Hero OK: animated lens and two source icons");
+    await page.locator('a[href="#interface"]').first().click();
+    const film=page.locator('#tour');
+    for(const language of ["pt","en"]){
+      if(language==="en")await page.locator('#en').click();
+      await page.waitForFunction(lang=>{
+        const v=document.querySelector('#tour');
+        return v.currentSrc.endsWith('tour-'+lang+'.mp4') && !v.paused && v.loop && v.muted && v.videoWidth>=1280 && v.currentTime>.2;
+      },language);
+      console.log("Live video OK",language,await film.evaluate(v=>v.duration));
+    }
+    await film.evaluate(v=>v.currentTime=v.duration-.5);
+    await page.waitForFunction(()=>document.querySelector('#tour').currentTime>21);
+    await page.waitForFunction(()=>document.querySelector('#tour').currentTime<2);
+    await page.locator('#tab-search').click();
+    assert(await film.evaluate(v=>v.paused));
+    await page.locator('.nav .brand').click();
+    await page.locator('#pt').click();
+    console.log("Playback OK: live loop and manual gallery");
     const link=page.getByRole('link',{name:'Descarregar para Windows',exact:true});
     const href=new URL(await link.getAttribute('href'),source);
     assert.equal(href.origin, new URL(source).origin);
@@ -28,7 +51,7 @@ const source="https://chatlens.danielpro.dev/";
     console.log("Video OK",await page.locator("#guide").evaluate(v=>v.duration));
     assert.equal(download.suggestedFilename(),"ChatLens-Setup.exe");
     assert.equal(digest(fs.readFileSync(await download.path())),expected);
-    assert.equal(page.url(),source);
+    assert.equal(page.url().split("#")[0],source);
     await page.locator('#dismiss').click();
     await page.waitForFunction(()=>document.querySelector("#guide").paused);
     assert.deepEqual(errors,[]);
