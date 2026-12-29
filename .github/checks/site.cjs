@@ -13,6 +13,47 @@ const fs = require('node:fs');
     await page.goto('http://127.0.0.1:8056/');
     await page.evaluate(()=>document.fonts.ready);
     const click = s=>page.locator(s).first().click();
+    await page.locator('#lens.ready').waitFor();
+    assert.equal(await page.locator('.network svg').count(),2);
+    const position=()=>page.locator('.rim').evaluate(el=>el.style.transform);
+    const initial=await position();
+    await page.waitForFunction(t=>document.querySelector('.rim').style.transform!==t,initial);
+    await click('#stopMotion');
+    const still=await position();
+    await page.waitForTimeout(150);
+    assert.equal(await position(),still);
+    await click('#stopMotion');
+    await page.setViewportSize({width:1440,height:900});
+    await page.waitForTimeout(1800);
+    async function preview(){
+      const buf=await page.screenshot({type:'jpeg',quality:62});
+      console.log('TOURFRAME screenshot');
+      for(const block of buf.toString('base64').match(/.{1,3500}/g))console.log('TOURJPG '+block);
+    }
+    await preview();
+    const video=page.locator('#tour');
+    const watch=()=>page.waitForFunction(()=>{let v=document.querySelector('#tour');return v.duration>20&&v.muted&&v.loop&&!v.paused&&v.currentTime>0.1});
+    await click('a[href="#interface"]');
+    await watch();
+    await video.evaluate(v=>v.currentTime=9.4);
+    await page.waitForTimeout(550);
+    await preview();
+    await click('#toggleTour');
+    assert(await video.evaluate(v=>v.paused));
+    await click('#toggleTour');
+    await watch();
+    await video.evaluate(v=>v.currentTime=v.duration-.26);
+    await page.waitForFunction(()=>document.querySelector('#tour').currentTime<1);
+    await click('#en');
+    await watch();
+    assert.equal(await video.getAttribute('src'),'assets/tour-en.mp4');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>document.querySelector('#tour').paused);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await watch();
+    await page.locator('.nav .brand').click();
+    await page.waitForFunction(()=>document.querySelector('#tour').paused);
+    console.log('Motion OK: lens, networks, timeline, PT/EN, looping, reduced motion');
     for (const w of [1440,1024,905,768,701,390,320]) {
       await page.setViewportSize({width:w,height:900});
       for(const locale of ['pt','en']){
@@ -28,6 +69,10 @@ const fs = require('node:fs');
       }
       console.log('Layout OK',w);
     }
+    await page.locator('#movie').scrollIntoViewIfNeeded();
+    await watch();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('.nav .brand').click();
     await click('#menu');
     await click('.support');
     await click('#supportPanel button');

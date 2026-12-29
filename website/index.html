@@ -11,8 +11,8 @@
   <title>ChatLens · Conversas com contexto</title>
   <link rel="icon" href="assets/logo.svg?v=012a" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon.png?v=012a">
-  <link rel="stylesheet" href="style.css?v=012a">
-  <script src="app.js?v=012a" defer></script>
+  <link rel="stylesheet" href="style.css?v=motion1">
+  <script src="app.js?v=motion1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Saltar para o conteúdo</a>
@@ -55,8 +55,22 @@
   <div class="hero-art">
     <button id="lens" class="lens" aria-expanded="false" aria-controls="context">
       <img id="heroShot" src="assets/archive-pt.webp" alt="" width="1190" height="1000" fetchpriority="high">
+      <span id="model" aria-hidden="true">
+        <span class="assembly">
+          <img class="cards" src="assets/motion/cards.webp" alt="">
+          <span class="reply"><img src="assets/motion/reply.webp" alt=""><i></i><i></i><i></i></span>
+          <img class="beads" src="assets/motion/beads.webp" alt="">
+          <img class="note" src="assets/motion/message-pt.webp" alt="">
+          <img class="case" src="assets/motion/case.webp" alt="">
+          <span class="glass"><img class="note" src="assets/motion/message-pt.webp" alt=""></span>
+          <img class="rim" src="assets/motion/lens.webp" alt="">
+          <span class="network wa"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <span class="network tg"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+        </span>
+      </span>
       <span class="hint" data-en="See the message ↗">Ver a mensagem ↗</span>
     </button>
+    <button id="stopMotion" type="button" hidden aria-label="Pausar animação">Ⅱ</button>
     <div id="context" hidden>
       <button type="button" id="back" data-en="← Back">← Voltar</button>
       <small data-en="DEMO  /  LIBRARY">DEMO  /  BIBLIOTECA</small>
@@ -110,11 +124,12 @@
   <div class="interface-copy">
     <span class="eyebrow"><span>02</span> <span data-en="INSIDE THE APP">DENTRO DA APLICAÇÃO</span></span>
     <h2><span data-en="Your archive.">O seu arquivo.</span><em data-en="Your perspective.">A sua perspectiva.</em></h2>
-    <p data-en="Explore real screens of the updated app, captured with fictional data. No private messages are shown.">Explore ecrãs reais da aplicação actualizada, captados com dados fictícios. Não são apresentadas mensagens privadas.</p>
+    <p data-en="Watch ChatLens find a message and answer a question in a sample conversation. Choose a screen to explore it at your own pace.">Veja como o ChatLens encontra uma mensagem e responde a uma pergunta numa conversa fictícia. Escolha um ecrã para o explorar ao seu ritmo.</p>
     <div class="gallery-copy">
       <span class="small-label" data-en="SELECT A SCREEN">ESCOLHA UM ECRÃ</span>
       <div id="tabs" class="tabs" role="tablist" aria-label="Capturas da aplicação">
-        <button role="tab" data-shot="home" aria-selected="true" aria-controls="panel" id="tab-home" data-en="Overview">Visão geral</button>
+        <button role="tab" data-shot="tour" aria-selected="true" aria-controls="panel" id="tab-tour" data-en="▶ Demo">▶ Demonstração</button>
+        <button role="tab" data-shot="home" aria-selected="false" aria-controls="panel" id="tab-home" data-en="Overview">Visão geral</button>
         <button role="tab" data-shot="import" aria-selected="false" aria-controls="panel" id="tab-import" data-en="Import">Importar</button>
         <button role="tab" data-shot="search" aria-selected="false" aria-controls="panel" id="tab-search" data-en="Search">Pesquisa</button>
         <button role="tab" data-shot="ask" aria-selected="false" aria-controls="panel" id="tab-ask" data-en="Ask">Perguntar</button>
@@ -123,8 +138,18 @@
       </div>
     </div>
   </div>
-  <div class="app-frame gallery" id="panel" role="tabpanel" aria-labelledby="tab-home">
+  <div class="app-frame gallery" id="panel" role="tabpanel" aria-labelledby="tab-tour">
     <div class="frame-head"><span class="traffic"><i></i><i></i><i></i></span><span id="shotTitle">Visão geral</span><span class="demo-label">0.1.2</span></div>
+    <div id="movie">
+      <video id="tour" autoplay muted loop playsinline preload="none" width="1280" height="800" poster="assets/home-light.webp?v=012" aria-describedby="shotDesc"></video>
+      <div class="player">
+        <button id="toggleTour" aria-label="Pausar vídeo" type="button">Ⅱ</button>
+        <span id="phase" aria-hidden="true"></span>
+        <input id="seek" aria-label="Posição do vídeo" type="range" min="0" max="1000" value="0">
+        <span id="elapsed">0:00</span>
+        <button id="fullTour" aria-label="Ecrã inteiro" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+      </div>
+    </div>
     <button class="image-button" id="galleryImage" aria-label="Ampliar captura"><img id="galleryShot" src="assets/home-light.webp?v=012a" alt="Visão geral com dados fictícios" width="1440" height="900" loading="lazy"></button>
     <div class="gallery-caption"><p id="shotDesc">Veja as conversas e mensagens registadas no âmbito escolhido. Exemplo fictício.</p><button class="text-button" id="expandGallery" data-en="Enlarge ↗">Ampliar ↗</button></div>
   </div>

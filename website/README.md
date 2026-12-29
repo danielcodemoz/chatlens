@@ -30,3 +30,9 @@ node --check website/app.js
 node --check website/tests/visual-qa.cjs
 electron website/tests/visual-qa.cjs --headless --ozone-platform=headless
 ```
+
+## Movimento e demonstração
+
+A cena usa camadas transparentes renderizadas em Blender, com dois símbolos de origem (WhatsApp e Telegram de Simple Icons). São formatos de importação manual. O ciclo de nove segundos e o vídeo param fora de vista e respeitam a preferência de movimento reduzido.
+
+Para actualizar os dois vídeos após uma alteração da aplicação, executar Record ChatLens tour na main e rever os MP4 do ramo codex/chatlens-tour-<id> por PR. Os exemplos são sintéticos, sem áudio nem dados pessoais.
