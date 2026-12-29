@@ -1,0 +1,19 @@
+name: Verify public ChatLens download in Edge
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/check-production.yml', '.github/checks/check-production.cjs']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site and the downloaded bytes without running them
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          $env:NODE_PATH="$env:RUNNER_TEMP/preview/node_modules"
+          node .github/checks/check-production.cjs
