@@ -1,5 +1,5 @@
 ﻿#define MyAppName "ChatLens"
-#define MyAppVersion "0.1.1"
+#define MyAppVersion "0.1.2"
 #define MyAppPublisher "DanielPro"
 [Setup]
 AppId={{BCC537C8-1F1C-4E86-B383-C27FBB906209}

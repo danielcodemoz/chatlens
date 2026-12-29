@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chatlens"
-version = "0.1.1"
+version = "0.1.2"
 description = "Local conversation archive and evidence studio"
 requires-python = ">=3.11"
 dependencies = ["PySide6-Essentials==6.12.1", "shiboken6==6.12.1", "python-docx>=1.2,<2", "reportlab>=4,<6", "keyring>=25,<26", "tzdata>=2025.2"]
