@@ -32,6 +32,14 @@ def main():
         return run(args.packaging_smoke)
     app,engine,controller=create(args.data_dir)
     if args.demo:controller.demo_start()
+    if sys.platform == 'win32' and getattr(sys, 'frozen', False) and len(sys.argv) == 1:
+        import os, subprocess
+        helper = Path(sys.executable).with_name("CheckUpdates.exe")
+        if helper.is_file():
+            try:
+                subprocess.Popen([str(helper), str(os.getpid())])
+            except OSError:
+                pass
     result=app.exec()
     import shiboken6
     shiboken6.delete(engine);app.processEvents()
