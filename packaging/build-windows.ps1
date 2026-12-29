@@ -23,6 +23,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Icon generation failed." }
     & $py -m PyInstaller --noconfirm --clean packaging/ChatLens.spec
     if ($LASTEXITCODE -ne 0) { throw "Freezing failed." }
+    & .\updates\build.ps1
+    Copy-Item -LiteralPath updates\output\CheckUpdates.exe -Destination dist\ChatLens -Force
     New-Item -ItemType Directory -Force dist/verification | Out-Null
     & $py -m pip freeze | Set-Content dist/verification/build-dependencies.txt
     $result = Join-Path $PWD "dist\verification\frozen-smoke.json"
