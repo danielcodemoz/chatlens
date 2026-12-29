@@ -1,11 +1,15 @@
 name: Release Windows installer
 on:
+  pull_request:
+    paths: ['chatlens/**', 'packaging/**', 'tests/**', 'pyproject.toml', '.github/workflows/release-windows.yml']
   push:
+    branches: [main]
+    paths: ['pyproject.toml']
     tags:
       - "v*"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   windows:
     runs-on: windows-latest
@@ -19,8 +23,9 @@ jobs:
       - name: Install official Inno Setup
         shell: pwsh
         run: |
-          choco install innosetup --no-progress -y
+
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) { choco install innosetup --no-progress -y }
           if (-not (Test-Path -LiteralPath $iscc)) { throw "Official Inno Setup 6 compiler not found after install." }
       - name: Test, freeze and compile ChatLens-Setup.exe
         shell: pwsh
@@ -37,13 +42,60 @@ jobs:
           $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer.FullName).Hash.ToLowerInvariant()
           "$hash  ChatLens-Setup.exe" | Set-Content -Encoding ascii dist\installer\SHA256SUMS.txt
           Copy-Item dist\verification\installer-sha256.txt dist\installer\installer-sha256.txt -ErrorAction SilentlyContinue
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+          Write-Host "Setup SHA256 $hash"
+      - name: Test keyboard navigation and capture gallery
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+        run: ./.build-venv/Scripts/python.exe packaging/gallery.py
+      - uses: actions/upload-artifact@v4
         with:
-          files: |
+          name: windows
+          path: |
             dist/installer/ChatLens-Setup.exe
             dist/installer/SHA256SUMS.txt
-          generate_release_notes: true
-          fail_on_unmatched_files: true
+            dist/gallery/*.webp
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: windows
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: dist
+      - name: Verify, publish and download the same executable
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=v$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$GITHUB_REF_NAME" = "$tag"; fi
+          cd dist/installer
+          sha256sum -c SHA256SUMS.txt
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" ChatLens-Setup.exe SHA256SUMS.txt --target "$GITHUB_SHA" --title "ChatLens $tag · Windows x64" --generate-notes
+          fi
+          mkdir verified
+          cd verified
+          gh release download "$tag" -p ChatLens-Setup.exe -p SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          sha256sum ChatLens-Setup.exe
+          cmp ../ChatLens-Setup.exe ChatLens-Setup.exe
+      - name: Stage synthetic screenshots for separate website review
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "codex/chatlens-gallery-$GITHUB_RUN_ID"
+          cp dist/gallery/*.webp website/assets/
+          git add -f website/assets/*-light.webp website/assets/home-dark.webp website/assets/ask-dark-en.webp
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh ChatLens gallery from Windows demo data'
+            git push origin HEAD
+          fi
