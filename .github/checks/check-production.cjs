@@ -24,13 +24,13 @@ const source="https://chatlens.danielpro.dev/";
     console.log("HTTPS OK",href.pathname,body.length,expected);
     const [download]=await Promise.all([page.waitForEvent("download",{timeout:45000}),link.click()]);
     await page.locator("#setup[open]").waitFor();
-    await page.waitForFunction(()=>document.querySelector("video").currentTime>0);
-    console.log("Video OK",await page.locator("video").evaluate(v=>v.duration));
+    await page.waitForFunction(()=>document.querySelector("#guide").currentTime>0);
+    console.log("Video OK",await page.locator("#guide").evaluate(v=>v.duration));
     assert.equal(download.suggestedFilename(),"ChatLens-Setup.exe");
     assert.equal(digest(fs.readFileSync(await download.path())),expected);
     assert.equal(page.url(),source);
     await page.locator('#dismiss').click();
-    await page.waitForFunction(()=>document.querySelector("video").paused);
+    await page.waitForFunction(()=>document.querySelector("#guide").paused);
     assert.deepEqual(errors,[]);
     console.log("Edge download OK",expected);
   } finally {await browser.close()}
