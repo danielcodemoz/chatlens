@@ -1,0 +1,37 @@
+name: ChatLens website
+on:
+  pull_request:
+    paths: ['website/**', '.github/checks/site.cjs', '.github/workflows/site-check.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify JavaScript and download integrity
+        run: |
+          node --check website/app.js
+          node --check website/tests/visual-qa.cjs
+          setup=$(grep -Eo 'https://github.com/danielcodemoz/chatlens/releases/download/v[0-9.]+/ChatLens-Setup.exe' website/index.html | head -1)
+          test -n "$setup"
+          mkdir "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          curl -fsSL --retry 3 -o ChatLens-Setup.exe "$setup"
+          curl -fsSL --retry 3 -o SHA256SUMS.txt "${setup%/*}/SHA256SUMS.txt"
+          sha256sum -c SHA256SUMS.txt
+          sha256sum ChatLens-Setup.exe
+          grep -Fq "$(cut -d ' ' -f1 SHA256SUMS.txt)" "$GITHUB_WORKSPACE/website/index.html"
+          head -c 2 ChatLens-Setup.exe | grep -q MZ
+      - name: Test desktop, mobile, both themes, downloads and support
+        run: |
+          npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python3 -m http.server 8056 --directory website --bind 127.0.0.1 >"$RUNNER_TEMP/site.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/preview/node_modules" node .github/checks/site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-preview
+          path: preview/
+          retention-days: 5
