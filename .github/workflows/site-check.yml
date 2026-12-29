@@ -29,7 +29,12 @@ jobs:
           head -c 2 ChatLens-Setup.exe | grep -q MZ
           release="${setup%/*}"
           mkdir -p "$GITHUB_WORKSPACE/website/windows/${release##*/}"
-          cp ChatLens-Setup.exe "$GITHUB_WORKSPACE/website/windows/${release##*/}/"
+          target="$GITHUB_WORKSPACE/website/windows/${release##*/}/ChatLens-Setup.exe"
+          if test -f "$target"; then
+            cmp ChatLens-Setup.exe "$target"
+          else
+            cp ChatLens-Setup.exe "$target"
+          fi
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -71,6 +76,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "codex/chatlens-dist-$GITHUB_RUN_ID"
           git add -f "$file"
+          if git diff --cached --quiet; then
+            echo "Verified payload already tracked"
+            exit 0
+          fi
           git commit -m 'Include verified release payload for static hosting only'
           git push origin HEAD
           git rev-parse HEAD
